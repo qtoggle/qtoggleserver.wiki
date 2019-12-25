@@ -23,3 +23,27 @@ event_handlers = [
 ]
 ...
 ```
+
+If you want to override default templates for individual event types, specify the `templates` parameter:
+
+##### `qtoggleserver.conf:`
+``` javascript
+...
+event_handlers = [
+    ...
+    {
+        ...
+        templates = {
+            value-change = {
+                title = "Value change event",
+                message = "Port {{port.get_display_name()}} is now {{new_value}}{{attrs['unit']}}"
+            }
+            ...
+        }
+        ...
+    }
+    ...
+]
+...
+```
+
