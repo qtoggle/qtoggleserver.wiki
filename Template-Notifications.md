@@ -68,10 +68,50 @@ Depending on the event type, other variables are available via the template cont
 
 ##### Context For `port-update` Events
 
- * `port` - the port object whose value has changed
+ * `port` - the port object that has been updated
  * `old_attrs` - a dictionary with the previous port attributes
  * `new_attrs` - a dictionary with the new port attributes
  * `changed_attrs` - a dictionary with changed attributes, each element being a pair of (old, new) attribute value
  * `added_attrs` - a dictionary with newly added attributes
  * `removed_attrs` - a dictionary with removed attributes
  * `value` - the current port value
+
+##### Context For `port-add` Events
+
+ * `port` - the port object that has been added
+ * `attrs` - a dictionary with current port attributes
+ * `value` - the current port value
+
+##### Context For `port-remove` Events
+
+ * `port` - the port object that has been removed
+ * `attrs` - a dictionary with last known port attributes
+ * `value` - the last port value
+
+##### Context For `device-update` Events
+
+ * `device` - the device object
+ * `old_attrs` - a dictionary with the previous device attributes
+ * `new_attrs` - a dictionary with the new device attributes
+ * `changed_attrs` - a dictionary with changed attributes, each element being a pair of (old, new) attribute value
+ * `added_attrs` - a dictionary with newly added attributes
+ * `removed_attrs` - a dictionary with removed attributes
+
+##### Context For `slave-device-update` Events
+
+ * `slave` - the slave object that has been updated
+ * `old_attrs` - a dictionary with the previous slave attributes
+ * `new_attrs` - a dictionary with the new slave attributes
+ * `changed_attrs` - a dictionary with changed attributes, each element being a pair of (old, new) attribute value
+ * `added_attrs` - a dictionary with newly added attributes
+ * `removed_attrs` - a dictionary with removed attributes
+
+##### Context For `slave-device-add` Events
+
+ * `slave` - the slave object that has been added
+ * `attrs` - a dictionary with current slave attributes
+
+##### Context For `slave-device-remove` Events
+
+ * `port` - the slave object that has been removed
+ * `attrs` - a dictionary with last known slave attributes
