@@ -56,6 +56,7 @@ When rendering templates, all templates receive the following common context var
  * `timestamp` - the Unix timestamp of the event
  * `moment` - the event moment, as datetime object
  * `display_moment` - the formatted event moment, as string
+ * `public_url` - the value of the public URL setting
 
 Depending on the event type, other variables are available via the template context:
 
