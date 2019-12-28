@@ -162,3 +162,9 @@ Here's the procedure used to set attribute values:
 
 Properties in uppercase, following `<NAME>` pattern are never changed, being considered constants and often used to provide default attribute values.
 
+
+### Further Reading
+
+Once you know how to write a basic port driver, you might be interested in writing complex ports for [peripherals](Writing Peripheral Drivers).
+
+(Packaging)[Packaging Add-ons] your port driver into an add-on might also be something of interest.
