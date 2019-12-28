@@ -1,5 +1,11 @@
 * [Home](https://github.com/qtoggle/qtoggleserver/wiki)
 * [[Getting Started]]
-* [[Ports]]
+    * [[Install On Linux]]
+    * [[Install In Docker]]
+* Configuration
+    * [[qtoggleserver.conf]]
     * [[Port Drivers]]
+    * [[Add-ons]]
+* Development
+    * [[Environment Setup]]
     * [[Writing Port Drivers]]
