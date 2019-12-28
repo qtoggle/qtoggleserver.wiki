@@ -9,4 +9,4 @@
 * Development
     * [[Environment Setup]]
     * [[Writing Port Drivers]]
-    * [[Peripherals]]
+    * [[Writing Peripheral Drivers]]
