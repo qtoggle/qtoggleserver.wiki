@@ -167,4 +167,4 @@ Properties in uppercase, following `<NAME>` pattern are never changed, being con
 
 Once you know how to write a basic port driver, you might be interested in writing complex ports for [peripherals](Writing Peripheral Drivers).
 
-(Packaging)[Packaging Add-ons] your port driver into an add-on might also be something of interest.
+[Packaging](Packaging Add-ons) your port driver into an add-on might also be something of interest.
