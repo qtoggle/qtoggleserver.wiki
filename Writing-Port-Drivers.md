@@ -5,7 +5,8 @@ Topics
  * [Making Port Read-only](#making-port-read-only)
  * [An Additional Attribute](#an-additional-attribute)
  * [Another Additional Attribute](#another-additional-attribute)
- * [Attribute Getters & Setters](#attribute-getters-setters)
+ * [Attribute Getters & Setters](#attribute-getters--setters)
+ * [Port Tweaks](#port-tweaks)
  * [Further Reading](#further-reading)
  
 
@@ -174,6 +175,14 @@ Here's the procedure used to set attribute values:
 2. Otherwise, a port property called `_<name>` is looked up and, if it exists, it is assigned the new value.
 
 Properties in uppercase, following `<NAME>` pattern are never changed, being considered constants and often used to provide default attribute values.
+
+
+### Port Tweaks
+
+There are a few port class-level constants that affect the functioning of ports:
+
+ * `WRITE_VALUE_PAUSE` defaults to `0` and controls the number of seconds (you can use floating-point numbers) between successive value writes.
+ * `WRITE_VALUE_QUEUE_SIZE` defaults to `16` and controls the maximum number of queued values to be written to the port. Set it to `1` if you don't want value write queueing.
 
 
 ### Further Reading
