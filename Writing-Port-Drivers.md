@@ -179,10 +179,9 @@ Properties in uppercase, following `<NAME>` pattern are never changed, being con
 
 ### Port Tweaks
 
-There are a few port class-level constants that affect the functioning of ports:
+The following port class-level constants affect the functioning of ports:
 
- * `WRITE_VALUE_PAUSE` defaults to `0` and controls the number of seconds (you can use floating-point numbers) between successive value writes.
- * `WRITE_VALUE_QUEUE_SIZE` defaults to `16` and controls the maximum number of queued values to be written to the port. Set it to `1` if you don't want value write queueing.
+ * `WRITE_VALUE_QUEUE_SIZE` defaults to `16` and controls the maximum number of queued values to be written to the port. Set it to `1` if you don't want value write queuing.
 
 
 ### Further Reading
