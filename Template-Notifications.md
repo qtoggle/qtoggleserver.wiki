@@ -1,8 +1,16 @@
-### About
+[About](#about)
+[Usage](#usage)
+[Template Context](#template-context)
+
+---
+
+
+## About
 
 Template notifications event handlers are based on [Jinja2](https://jinja.palletsprojects.com/) template rendering engine. They allow sending notification messages having titles and/or bodies built as templates rendered with Jinja2.
 
-### Usage
+
+## Usage
 
 If you want to override the default template for messages, specify the `template` parameter:
 
@@ -47,7 +55,8 @@ event_handlers = [
 ...
 ```
 
-### Template Context
+
+## Template Context
 
 When rendering templates, all templates receive the following common context variables:
 
