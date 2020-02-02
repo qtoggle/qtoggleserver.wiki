@@ -1,6 +1,6 @@
-[About](#about)
-[Usage](#usage)
-[Template Context](#template-context)
+* [About](#about)
+* [Usage](#usage)
+* [Template Context](#template-context)
 
 ---
 
