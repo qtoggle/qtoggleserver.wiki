@@ -1,5 +1,3 @@
-Topics
-
  * [A Very Simple Port](#a-very-simple-port)
  * [Port Initialization Parameters](#port-initialization-parameters)
  * [Making Port Read-only](#making-port-read-only)
@@ -7,13 +5,12 @@ Topics
  * [Another Additional Attribute](#another-additional-attribute)
  * [Attribute Getters & Setters](#attribute-getters--setters)
  * [Port Tweaks](#port-tweaks)
- * [Further Reading](#further-reading)
- 
+ * [Further Reading](#further-reading) 
 
 ---
 
 
-### A Very Simple Port
+## A Very Simple Port
 
 Drivers are Python classes that inherit `qtoggleserver.core.ports.Port`. A very simple driver can be written as follows:
 
@@ -51,7 +48,7 @@ ports = [
 ```
 
 
-### Port Initialization Parameters
+## Port Initialization Parameters
 
 Now let's add some parameters that will be passed to the port upon initialization. `number` allows parametrization of the port id, while `def_value` allows supplying a default initial value.
 
@@ -78,7 +75,7 @@ ports = [
 ```
 
 
-### Making Port Read-only
+## Making Port Read-only
 
 Suppose now that we want to make our port *read-only*. This basically resumes to setting the common port attribute `writable` to `false`. This can be done by simply hardcoding the value to a class attribute having the corresponding uppercase name:
 
@@ -92,7 +89,7 @@ class SimplePort(ports.Port):
 ```
 
 
-### An Additional Attribute
+## An Additional Attribute
 
 What if we want to allow the user to control the writable flag of our port? We can define an additional port attribute called `allow_writing` that controls it:
 
@@ -121,7 +118,7 @@ class SimplePort(ports.Port):
 While the `ADDITIONAL_ATTRDEFS` part might be quite straight-forward, the new `attr_is_writable` method surely needs some explanations. First off, all attribute getters and setters are expected to be `async`; they also need to start with `attr_`. Boolean getters are prefixed with `is_`, while numeric and string getters would have a `get_` prefix. The name of the attribute, in lowercase, comes in last (in this case, `writable`). The `attr_is_writable` method simply says that the standard `writable` attribute will have the same value as the user-defined `allow_writing` attribute.
 
 
-### Another Additional Attribute
+## Another Additional Attribute
 
 Let's now define a second additional attribute, of type `string` and with some choices. Supposing that our port comes in three models called `Model A`, `Model B` and `Model C`, we'll call our attribute simply `model`.
 
@@ -159,7 +156,7 @@ class SimplePort(ports.Port):
 Defining the getter/setter pair allows us to implement custom logic when reading and writing the attribute value.
 
 
-### Attribute Getters & Setters
+## Attribute Getters & Setters
 
 Whether we're talking about standard or additional port attributes, the procedure used to obtain their values is the same:
 
@@ -177,14 +174,14 @@ Here's the procedure used to set attribute values:
 Properties in uppercase, following `<NAME>` pattern are never changed, being considered constants and often used to provide default attribute values.
 
 
-### Port Tweaks
+## Port Tweaks
 
 The following port class-level constants affect the functioning of ports:
 
  * `WRITE_VALUE_QUEUE_SIZE` defaults to `16` and controls the maximum number of queued values to be written to the port. Set it to `1` if you don't want value write queuing.
 
 
-### Further Reading
+## Further Reading
 
 Once you know how to write a basic port driver, you might be interested in writing complex ports for [peripherals](Writing-Peripheral-Drivers).
 
