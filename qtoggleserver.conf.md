@@ -69,3 +69,15 @@ Defaults to `true`.
 Enables or disables [sequences](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#post-portsidsequence) support. You probably don't want to disable this option.
 
 Defaults to `true`.
+
+#### `core.ssl_support`
+
+Enables or disables [HTTPS (SSL/TLS)](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#https) support. You probably don't want to disable this option.
+
+Defaults to `true`.
+
+#### `core.virtual_ports`
+
+Sets the maximum number of [virtual ports](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#virtual-ports). Setting this to `0` effectively disables virtual ports. Increase this value if the default value simply isn't enough for your setup.
+
+Defaults to `1024`.
