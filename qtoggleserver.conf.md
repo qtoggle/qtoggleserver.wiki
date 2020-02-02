@@ -33,3 +33,39 @@ Defaults to `null`.
 #### `logging`
 
 This option is a dictionary that configures logging throughout the entire server. See [logging-config-dictschema](https://docs.python.org/3.8/library/logging.config.html#logging-config-dictschema) for details on what you can put into this dictionary.
+
+You probably don't need to change this option, unless you're doing some serious debugging or you need to alter the log format and/or destination.
+
+#### `core`
+
+Groups options that control the functionality of qToggleServer's core, mostly dealing with [qToggle API](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0) tweakable parameters.
+
+#### `core.tick_interval`
+
+Indicates how often to poll the registered ports, reading their values and updating associated expressions. It is specified as a number of milliseconds. Don't change this option unless you know what you're doing.
+
+Defaults to `50`
+
+#### `core.event_queue_size`
+
+Sets the maximum number of events that can be kept in a session queue. Increase this number if your setup generates a large bursts of events.
+
+Defaults to `256`
+
+#### `core.max_client_time_skew`
+
+Sets the maximum accepted difference between a client's time and own time, when performing authentication. It is specified as a number of seconds. Only change this option if you know your clients can't keep a synchronized real/date time.
+
+Defaults to `300`
+
+#### `core.listen_support`
+
+Enables or disables [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#listening) support. You probably don't want to disable this option.
+
+Defaults to `true`.
+
+#### `core.sequences_support`
+
+Enables or disables [sequences](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#post-portsidsequence) support. You probably don't want to disable this option.
+
+Defaults to `true`.
