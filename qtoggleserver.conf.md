@@ -1,3 +1,10 @@
+* [About](#about)
+* [File Format](#file-format)
+* [Available Options](#available-options)
+
+---
+
+
 ## About
 
 qToggleServer is normally started (indirectly, though) with the following:
