@@ -1,6 +1,20 @@
 * [About](#about)
 * [File Format](#file-format)
 * [Available Options](#available-options)
+    * [`debug`](
+    * [`public_url`](#public_url)
+    * [`logging`](#logging)
+    * [`core`](#core)
+    * [`server`](#server)
+    * [`persist`](#persist)
+    * [`system`](#system)
+    * [`frontend`](#frontend)
+    * [`slaves`](#slaves)
+    * [`webhooks`](#webhooks)
+    * [`reverse`](#reverse)
+    * [`event_handlers`](#event_handlers)
+    * [`ports`](#ports)
+    * [`port_mappings`](#port_mappings)
 
 ---
 
@@ -47,6 +61,26 @@ You probably don't need to change this option, unless you're doing some serious 
 
 Groups options that control the functionality of qToggleServer's core, mostly dealing with [qToggle API](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0) tweakable parameters.
 
+#### `core.device_name.get_cmd`
+
+Sets a command to be run to obtain the current device name. The command is expected to write the device name name to standard output, in the following format:
+
+    QS_NAME=<name>
+
+Defaults to `null`, which disables external device name control support and uses the internal name.
+
+#### `core.device_name.set_cmd`
+
+Sets a command to be run when device name is updated via API. The command is expected to update the device name, passed to the command via the `QS_NAME` environment variable.
+
+Defaults to `null`, which disables external device name control support and uses the internal name.
+
+#### `core.passwords.set_cmd`
+
+Sets a command to be run when a password is updated via API. The command will be the `QS_USERNAME` and `QS_PASSWORD` environment variables.
+
+Defaults to `null`.
+
 #### `core.tick_interval`
 
 Indicates how often to poll the registered ports, reading their values and updating associated expressions. It is specified as a number of milliseconds. Don't change this option unless you know what you're doing.
@@ -88,3 +122,246 @@ Defaults to `true`.
 Sets the maximum number of [virtual ports](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#virtual-ports). Setting this to `0` effectively disables virtual ports. Increase this value if the default value simply isn't enough for your setup.
 
 Defaults to `1024`.
+
+#### `server`
+
+Groups options that control the HTTP server.
+
+#### `server.addr`
+
+Sets the listening IP address. You probably don't want to change this value, unless you want to make your server listen only on localhost (`127.0.0.1`) and access it via a local reverse proxy.
+
+Defaults to `0.0.0.0`, which enables listening on all network interfaces, regardless of their IP addresses.
+
+#### `server.port`
+
+Sets the listening TCP port. You can change it to `80` if you want to use the default HTTP port (you'll have to run `qToggleServer` as root, though). You can and should change it to `443` if you want HTTPS support.
+
+Defaults to `8888`.
+
+#### `server.compress_response`
+
+Enables or disables gzip compression of the HTTP responses. Disable this option if you plan to apply compression later (on a reverse proxy) or if one of the clients you're using does not support HTTP gzip compression.
+
+Defaults to `true`.
+
+#### `server.https.cert_file`
+
+Sets the path to the HTTPS certificate file. Specifying a certificate file effectively enables HTTPS support. You'll want to also set a [`server.https.key_file`](#serverhttpskey-file) and the [`server.port`](#serverport) to `443`.
+
+Defaults to `null`.
+
+#### `server.https.key_file`
+
+Sets the path to the HTTPS key file.
+
+Defaults to `null`.
+
+#### `persist`
+
+Groups options that control the persistence layer (the data storage engine).
+
+#### `persist.driver`
+
+Sets the persistence driver. It is given as a Python path to the driver class. qToggleServer comes with the following drivers (although others may be provided via add-ons):
+
+ * Redis (`qtoggleserver.drivers.persist.redis.RedisDriver`)
+ 
+    Redis driver accepts the following options:
+    
+     * `persist.host` - the Redis server hostname, defaults to `127.0.0.1`
+     * `persist.port` - the Redis server port, defaults to `6379`
+     * `persist.db` - the Redis database number, defaults to `0`
+ 
+ * MongoDB (`qtoggleserver.drivers.persist.mongo.MongoDriver`)
+
+    MongoDB driver accepts the following options:
+    
+     * `persist.host` - the MongoDB server hostname (could also be used for connection URL), defaults to `127.0.0.1`
+     * `persist.port` - the MongoDB server port, make sure to set it to e.g. `27017`
+     * `persist.db` - the MongoDB database name, make sure to set it to e.g. `qtoggleserver`
+
+Defaults to `qtoggleserver.drivers.persist.redis.RedisDriver`.
+
+#### `system`
+
+Groups options that control the way qToggleServer interacts with the underlying OS.
+
+#### `system.date.set_cmd`
+
+Sets a command to be run when date is updated via API. The command is expected to update the system date. The date will be passed to the command via the `QS_DATE` environment variable. The date format is indicated by [`system.date.set_format`](#systemdateset-format).
+
+Defaults to `null`, which disables date support.
+
+#### `system.date.set_format`
+
+Sets the format of the date passed via `QS_DATE` environment variable to the command specified by [`system.date.set_cmd`](#systemdateset-cmd).
+
+Defaults to `%Y-%m-%dT%H:%M:%SZ`.
+
+#### `system.timezone.get_cmd`
+
+Sets a command to be run to obtain the current system timezone. The command is expected to write the timezone name to standard output, in the following format:
+
+    QS_TIMEZONE=<timezone_name>
+
+Defaults to `null`, which disables timezone support.
+
+#### `system.timezone.set_cmd`
+
+Sets a command to be run when timezone is updated via API. The command is expected to update the system timezone. The timezone name will be passed to the command via the `QS_TIMEZONE` environment variable (e.g. `Europe/Berlin`).
+
+Defaults to `null`, which disables timezone support.
+
+#### `system.net.wifi.get_cmd`
+
+Sets a command to be run to obtain the current WiFi settings. The command is expected to write the settings to standard output, in the following format:
+
+    QS_SSID=<ssid>
+    QS_PSK=<psk>
+    QS_BSSID=<bssid>
+
+If all fields are empty, WiFi connection is considered disabled.
+
+Defaults to `null`, which disables WiFi support.
+
+#### `system.net.wifi.set_cmd`
+
+Sets a command to be run when WiFi settings are updated via API. The command is expected to update the WiFI settings. The settings will be passed to the command via the `QS_SSID`, `QS_PSK` and `QS_BSSID` environment variables.
+
+Defaults to `null`, which disables WiFi support.
+
+#### `system.net.ip.get_cmd`
+
+Sets a command to be run to obtain the current IP configuration. The command is expected to write the configuration to standard output, in the following format:
+
+    QS_IP=<ip_addr>
+    QS_MASK=<mask_vlsm>
+    QS_GW=<gateway_addr>
+    QS_DNS=<dns_addr>
+
+If `QS_IP` is empty, a dynamic (DHCP) IP configuration is assumed.
+
+Defaults to `null`, which disables IP configuration support.
+
+#### `system.net.ip.set_cmd`
+
+Sets a command to be run when IP configuration is updated via API. The command is expected to update the IP configuration, passed to the command via the `QS_IP`, `QS_MASK`, `QS_GW` and `QS_DNS` environment variables.
+
+Defaults to `null`, which disables IP configuration support.
+
+#### `system.fwupdate_driver`
+
+Sets the firmware update driver. It is given as a Python path to the driver class.
+
+Defaults to `null`, which disables firmware updating.
+
+#### `frontend`
+
+Groups options that control the web app frontend (user interface).
+
+#### `frontend.enabled`
+
+Enables or disables the frontend. You shouldn't disable the frontend unless you're planning on using qToggleServer only via API.
+
+Defaults to `true`.
+
+#### `frontend.debug`
+
+Enables frontend debug mode. You shouldn't enable this unless you're doing frontend development and you're running an unpacked (development) variant of the frontend.
+
+Defaults to `false`.
+
+#### `slaves`
+
+Groups options that control the [master/slave](https://github.com/qtoggle/docs/wiki/Master-Slave-Operation) operating mode.
+
+#### `slaves.enabled`
+
+Enables or disables the master/slave operating mode. You could disable this if you're not using qToggleServer as a master for other slaves, but rather as a simple device exposing only its peripherals.
+
+Defaults to `true`.
+
+#### `slaves.timeout`
+
+Sets the timeout, in seconds, to use when communicating with slave devices via regula API calls. Increase this value if you have a slow network or your slave devices take a large amount of time to prepare the API responses.
+
+Defaults to `10`.
+
+#### `slaves.long_timeout`
+
+Sets the timeout, in seconds, to use when communicating with slave devices via API calls that are known to take a relatively longer time.
+
+Defaults to `60`.
+
+#### `slaves.keepalive`
+
+Sets the timeout, in seconds, to use when [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#listening) for slave device notifications. Lower values offer a better offline detection time but increase the unnecessary traffic, especially when dealing with many slave devices.
+
+Defaults to `300`.
+
+#### `slaves.retry_interval`
+
+Sets the interval, in seconds, at which a failed API call to slave devices is retried.
+
+Defaults to `5`.
+
+#### `slaves.retry_count`
+
+Sets the maximum number of API call retries to slave devices before the API call is considered failed.
+
+Defaults to `5`.
+
+#### `webhooks`
+
+Groups options that control the [webhooks](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#webhooks) functionality.
+
+*This functionality is currently not implemented in qToggleServer*.
+
+#### `webhooks.enabled`
+
+Enables or disables the webhooks functionality.
+
+Defaults to `false`.
+
+#### `reverse`
+
+Groups options that control the [reverse API calls](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#the-reverse-api-calls-mechanism) mechanism.
+
+*This functionality is currently not implemented in qToggleServer*.
+
+#### `reverse.enabled`
+
+Enables or disables the reverse API calls mechanism.
+
+Defaults to `false`.
+
+#### `reverse.retry_interval`
+
+Sets the interval, in seconds, at which a reverse session is reopened in case of an error.
+
+Defaults to `5`.
+
+#### `event_handlers`
+
+This is a list of dictionaries containing event handlers to be added to the qToggleServer events system.
+
+Each dictionary contains at least one mandatory option named `driver`, represeting the Python path to the event handler class. The rest of the options are passed as arguments to the class constructor.
+
+Defaults to `[]`.
+
+#### `ports`
+
+This is a list of dictionaries containing ports to be added to the qToggleServer 
+
+Each dictionary contains at least one mandatory option named `driver`, represeting the Python path to the port class. The rest of the options are passed as arguments to the class constructor.
+
+Defaults to `[]`.
+
+#### `port_mappings`
+
+This is a dictionary that allows assigning ports a different identifier than their original one. For example, a port named `gpio13` can be mapped to `kitchen_light` using:
+
+    port_mappings = {
+        gpio13 = kitchen_light
+    }
