@@ -147,7 +147,7 @@ Defaults to `true`.
 
 #### `server.https.cert_file`
 
-Sets the path to the HTTPS certificate file. Specifying a certificate file effectively enables HTTPS support. You'll want to also set a [`server.https.key_file`](#serverhttpskey-file) and the [`server.port`](#serverport) to `443`.
+Sets the path to the HTTPS certificate file. Specifying a certificate file effectively enables HTTPS support. You'll want to also set a [`server.https.key_file`](#serverhttpskey_file) and the [`server.port`](#serverport) to `443`.
 
 Defaults to `null`.
 
@@ -189,13 +189,13 @@ Groups options that control the way qToggleServer interacts with the underlying 
 
 #### `system.date.set_cmd`
 
-Sets a command to be run when date is updated via API. The command is expected to update the system date. The date will be passed to the command via the `QS_DATE` environment variable. The date format is indicated by [`system.date.set_format`](#systemdateset-format).
+Sets a command to be run when date is updated via API. The command is expected to update the system date. The date will be passed to the command via the `QS_DATE` environment variable. The date format is indicated by [`system.date.set_format`](#systemdateset_format).
 
 Defaults to `null`, which disables date support.
 
 #### `system.date.set_format`
 
-Sets the format of the date passed via `QS_DATE` environment variable to the command specified by [`system.date.set_cmd`](#systemdateset-cmd).
+Sets the format of the date passed via `QS_DATE` environment variable to the command specified by [`system.date.set_cmd`](#systemdateset_cmd).
 
 Defaults to `%Y-%m-%dT%H:%M:%SZ`.
 
