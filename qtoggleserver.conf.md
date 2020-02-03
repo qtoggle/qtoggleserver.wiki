@@ -1,7 +1,7 @@
 * [About](#about)
 * [File Format](#file-format)
 * [Available Options](#available-options)
-    * [`debug`](
+    * [`debug`](#debug)
     * [`public_url`](#public_url)
     * [`logging`](#logging)
     * [`core`](#core)
