@@ -15,6 +15,7 @@
     * [`event_handlers`](#event_handlers)
     * [`ports`](#ports)
     * [`port_mappings`](#port_mappings)
+ * [Example](#example)
 
 ---
 
@@ -284,7 +285,7 @@ Defaults to `true`.
 
 #### `slaves.timeout`
 
-Sets the timeout, in seconds, to use when communicating with slave devices via regula API calls. Increase this value if you have a slow network or your slave devices take a large amount of time to prepare the API responses.
+Sets the timeout, in seconds, to use when communicating with slave devices via regular API calls. Increase this value if you have a slow network or your slave devices take a large amount of time to prepare the API responses.
 
 Defaults to `10`.
 
@@ -346,7 +347,7 @@ Defaults to `5`.
 
 This is a list of dictionaries containing event handlers to be added to the qToggleServer events system.
 
-Each dictionary contains at least one mandatory option named `driver`, represeting the Python path to the event handler class. The rest of the options are passed as arguments to the class constructor.
+Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the event handler class. The rest of the options are passed as arguments to the class constructor.
 
 Defaults to `[]`.
 
@@ -354,7 +355,7 @@ Defaults to `[]`.
 
 This is a list of dictionaries containing ports to be added to the qToggleServer 
 
-Each dictionary contains at least one mandatory option named `driver`, represeting the Python path to the port class. The rest of the options are passed as arguments to the class constructor.
+Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the port class. The rest of the options are passed as arguments to the class constructor.
 
 Defaults to `[]`.
 
@@ -365,3 +366,10 @@ This is a dictionary that allows assigning ports a different identifier than the
     port_mappings = {
         gpio13 = kitchen_light
     }
+
+
+## Example
+
+You can use [`qtoggleserver.conf.sample`](https://github.com/qtoggle/qtoggleserver/blob/master/qtoggleserver/extra/qtoggleserver.conf.sample) as an example or as a starting point for your configuration.
+
+The `qtoggleserver.conf.sample` file provides a minimal configuration file with the default values. You can also find it in your `share/qtoggleserver/extra` folder (whose location depends on the way you installed qToggleServer).
