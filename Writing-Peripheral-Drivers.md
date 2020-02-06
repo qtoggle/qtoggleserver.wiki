@@ -292,7 +292,7 @@ class SerialTHPort(PeripheralPort):
 
 We use peripheral's `get_address` method to obtain given address, which we know is the `serial_path`. The resulted id will look something like `devttyusb0.temperature`.
 
-## Handling Events
+### Handling Events
 
 TODO
 
@@ -301,10 +301,9 @@ TODO
  * cleanup
  * trigger_port_update()
 
+### Blocking Code
 
-## Blocking Code
-
-# Full Example
+### Full Example
 
 ## Peripheral Libraries
 
