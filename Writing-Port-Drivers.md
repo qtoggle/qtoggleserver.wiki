@@ -47,10 +47,14 @@ ports = [
 ...
 ```
 
+To get you started with the port driver development, you can start qToggleServer with a custom Python path set to your working directory:
+
+    $ PYTHONPATH=/path/to/your/simpleport/dir qtoggleserver -c /path/to/qtoggleserver.conf 
+
 
 ## Port Initialization Parameters
 
-Now let's add some parameters that will be passed to the port upon initialization. `number` allows parametrization of the port id, while `def_value` allows supplying a default initial value.
+Now let's add some parameters that will be passed to the port upon initialization. `number` allows choosing the port id, while `def_value` allows supplying a default initial value.
 
 ##### `simpleport.py:`
 ``` python
