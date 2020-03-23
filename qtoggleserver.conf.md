@@ -375,6 +375,6 @@ This is a dictionary that allows assigning ports a different identifier than the
 
 ## Example
 
-You can use [`qtoggleserver.conf.sample`](https://github.com/qtoggle/qtoggleserver/blob/master/qtoggleserver/extra/qtoggleserver.conf.sample) as an example or as a starting point for your configuration.
+You can use [`qtoggleserver.conf.sample`](https://github.com/qtoggle/qtoggleserver/blob/master/extra/qtoggleserver.conf.sample) as an example or as a starting point for your configuration.
 
 The `qtoggleserver.conf.sample` file provides a minimal configuration file with the default values. You can also find it in your `share/qtoggleserver/extra` folder (whose location depends on the way you installed qToggleServer).
