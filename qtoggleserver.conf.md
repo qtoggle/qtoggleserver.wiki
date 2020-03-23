@@ -221,6 +221,7 @@ Sets a command to be run to obtain the current WiFi settings. The command is exp
     QS_SSID=<ssid>
     QS_PSK=<psk>
     QS_BSSID=<bssid>
+    QS_BSSID_CURRENT=<current_bssid>
 
 If all fields are empty, WiFi connection is considered disabled.
 
@@ -237,11 +238,15 @@ Defaults to `null`, which disables WiFi support.
 Sets a command to be run to obtain the current IP configuration. The command is expected to write the configuration to standard output, in the following format:
 
     QS_IP=<ip_addr>
-    QS_MASK=<mask_vlsm>
+    QS_MASK=<mask_length>
     QS_GW=<gateway_addr>
-    QS_DNS=<dns_addr>
+    QS_DNS=<dns_server>
+    QS_IP_CURRENT=<current_ip_addr>
+    QS_MASK_CURRENT=<current_mask_length>
+    QS_GW_CURRENT=<current_gateway_addr>
+    QS_DNS_CURRENT=<current_dns_server>
 
-If `QS_IP` is empty, a dynamic (DHCP) IP configuration is assumed.
+If any of `QS_IP`, `QS_MASK`, `QS_GW` and `QS_DNS` is empty, a dynamic (DHCP) IP configuration is assumed.
 
 Defaults to `null`, which disables IP configuration support.
 
