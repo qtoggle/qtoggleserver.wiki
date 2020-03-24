@@ -216,43 +216,44 @@ Defaults to `null`, which disables timezone support.
 
 #### `system.net.wifi.get_cmd`
 
-Sets a command to be run to obtain the current WiFi settings. The command is expected to write the settings to standard output, in the following format:
+Sets a command to be run to obtain the current Wi-Fi settings. The command is expected to write the settings to standard output, in the following format:
 
     QS_SSID=<ssid>
     QS_PSK=<psk>
     QS_BSSID=<bssid>
     QS_BSSID_CURRENT=<current_bssid>
+    QS_RSSI_CURRENT=<current_rssi>
 
-If all fields are empty, WiFi connection is considered disabled.
+If field `QS_SSID` is empty, Wi-Fi connection is considered disabled.
 
-Defaults to `null`, which disables WiFi support.
+Defaults to `null`, which disables Wi-Fi support.
 
 #### `system.net.wifi.set_cmd`
 
-Sets a command to be run when WiFi settings are updated via API. The command is expected to update the WiFI settings. The settings will be passed to the command via the `QS_SSID`, `QS_PSK` and `QS_BSSID` environment variables.
+Sets a command to be run when Wi-Fi settings are updated via API. The command is expected to update the Wi-FI settings. The settings will be passed to the command via the `QS_SSID`, `QS_PSK` and `QS_BSSID` environment variables.
 
-Defaults to `null`, which disables WiFi support.
+Defaults to `null`, which disables Wi-Fi support.
 
 #### `system.net.ip.get_cmd`
 
 Sets a command to be run to obtain the current IP configuration. The command is expected to write the configuration to standard output, in the following format:
 
     QS_IP=<ip_addr>
-    QS_MASK=<mask_length>
+    QS_NETMASK=<netmask_length>
     QS_GW=<gateway_addr>
     QS_DNS=<dns_server>
     QS_IP_CURRENT=<current_ip_addr>
-    QS_MASK_CURRENT=<current_mask_length>
+    QS_NETMASK_CURRENT=<current_netmask_length>
     QS_GW_CURRENT=<current_gateway_addr>
     QS_DNS_CURRENT=<current_dns_server>
 
-If any of `QS_IP`, `QS_MASK`, `QS_GW` and `QS_DNS` is empty, a dynamic (DHCP) IP configuration is assumed.
+If any of `QS_IP`, `QS_NETMASK`, `QS_GW` and `QS_DNS` is empty, a dynamic (DHCP) IP configuration is assumed.
 
 Defaults to `null`, which disables IP configuration support.
 
 #### `system.net.ip.set_cmd`
 
-Sets a command to be run when IP configuration is updated via API. The command is expected to update the IP configuration, passed to the command via the `QS_IP`, `QS_MASK`, `QS_GW` and `QS_DNS` environment variables.
+Sets a command to be run when IP configuration is updated via API. The command is expected to update the IP configuration, passed to the command via the `QS_IP`, `QS_NETMASK`, `QS_GW` and `QS_DNS` environment variables.
 
 Defaults to `null`, which disables IP configuration support.
 
