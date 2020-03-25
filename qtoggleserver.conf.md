@@ -238,22 +238,22 @@ Defaults to `null`, which disables Wi-Fi support.
 
 Sets a command to be run to obtain the current IP configuration. The command is expected to write the configuration to standard output, in the following format:
 
-    QS_IP=<ip_addr>
+    QS_IP_ADDRESS=<ip_addr>
     QS_NETMASK=<netmask_length>
-    QS_GW=<gateway_addr>
+    QS_GATEWAY=<gateway_addr>
     QS_DNS=<dns_server>
-    QS_IP_CURRENT=<current_ip_addr>
+    QS_IP_ADDRESS_CURRENT=<current_ip_addr>
     QS_NETMASK_CURRENT=<current_netmask_length>
-    QS_GW_CURRENT=<current_gateway_addr>
+    QS_GATEWAY_CURRENT=<current_gateway_addr>
     QS_DNS_CURRENT=<current_dns_server>
 
-If any of `QS_IP`, `QS_NETMASK`, `QS_GW` and `QS_DNS` is empty, a dynamic (DHCP) IP configuration is assumed.
+If any of `QS_IP_ADDRESS`, `QS_NETMASK`, `QS_GATEWAY` and `QS_DNS` is empty, a dynamic (DHCP) IP configuration is assumed.
 
 Defaults to `null`, which disables IP configuration support.
 
 #### `system.net.ip.set_cmd`
 
-Sets a command to be run when IP configuration is updated via API. The command is expected to update the IP configuration, passed to the command via the `QS_IP`, `QS_NETMASK`, `QS_GW` and `QS_DNS` environment variables.
+Sets a command to be run when IP configuration is updated via API. The command is expected to update the IP configuration, passed to the command via the `QS_IP_ADDRESS`, `QS_NETMASK`, `QS_GATEWAY` and `QS_DNS` environment variables.
 
 Defaults to `null`, which disables IP configuration support.
 
