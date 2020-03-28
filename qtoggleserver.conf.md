@@ -189,8 +189,8 @@ Sets the persistence driver. It is given as a Python path to the driver class. q
     MongoDB driver accepts the following options:
     
      * `persist.host` - the MongoDB server hostname (could also be used for connection URL), defaults to `127.0.0.1`
-     * `persist.port` - the MongoDB server port, make sure to set it to e.g. `27017`
-     * `persist.db` - the MongoDB database name, make sure to set it to e.g. `qtoggleserver`
+     * `persist.port` - the MongoDB server port, defaults to `27017`
+     * `persist.db` - the MongoDB database name, defaults to `qtoggleserver`
 
 Defaults to `qtoggleserver.drivers.persist.JSONDriver`.
 
