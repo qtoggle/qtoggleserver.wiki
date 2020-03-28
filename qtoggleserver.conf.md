@@ -172,9 +172,9 @@ Sets the persistence driver. It is given as a Python path to the driver class. q
  
     JSON driver accepts the following options:
     
-     * `persist.file_path` - the path to the JSON file
-     * `persist.pretty_format` - whether to format the JSON or not
-     * `persist.use_backup` - whether to use a backup file
+     * `persist.file_path` - the path to the JSON file, defaults to `qtoggleserver-persist.json`
+     * `persist.pretty_format` - whether to format the JSON or not, defaults to whatever `debug` is set to
+     * `persist.use_backup` - whether to use a backup file, defaults to `true`
  
  * Redis (`qtoggleserver.drivers.persist.RedisDriver`)
  
@@ -192,7 +192,7 @@ Sets the persistence driver. It is given as a Python path to the driver class. q
      * `persist.port` - the MongoDB server port, make sure to set it to e.g. `27017`
      * `persist.db` - the MongoDB database name, make sure to set it to e.g. `qtoggleserver`
 
-Defaults to `qtoggleserver.drivers.persist.JSONDriver`, with `persist.file_path` set to `qtoggleserver-persist.json`.
+Defaults to `qtoggleserver.drivers.persist.JSONDriver`.
 
 #### `system`
 
