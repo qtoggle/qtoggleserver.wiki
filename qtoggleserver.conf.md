@@ -1,4 +1,5 @@
 * [About](#about)
+* [Example](#example)
 * [File Format](#file-format)
 * [Available Options](#available-options)
     * [`debug`](#debug)
@@ -15,18 +16,24 @@
     * [`event_handlers`](#event_handlers)
     * [`ports`](#ports)
     * [`port_mappings`](#port_mappings)
- * [Example](#example)
 
 ---
 
 
 ## About
 
-qToggleServer is normally started (indirectly, though) with the following:
+qToggleServer is normally started (indirectly, usually) with the following:
 
     qtoggleserver -c /path/to/qtoggleserver.conf
 
 The `qtoggleserver.conf` file represents the main configuration of qToggleServer, although many other options are managed via the web app.
+
+
+## Example
+
+You can use [`qtoggleserver.conf.sample`](https://github.com/qtoggle/qtoggleserver/blob/master/extra/qtoggleserver.conf.sample) as an example or as a starting point for your configuration.
+
+The `qtoggleserver.conf.sample` file provides a minimal configuration file with the default values. You can also find it in your `share/qtoggleserver/extra` folder (whose location depends on the way you installed qToggleServer).
 
 
 ## File Format
@@ -382,10 +389,3 @@ This is a dictionary that allows assigning ports a different identifier than the
     port_mappings = {
         gpio13 = kitchen_light
     }
-
-
-## Example
-
-You can use [`qtoggleserver.conf.sample`](https://github.com/qtoggle/qtoggleserver/blob/master/extra/qtoggleserver.conf.sample) as an example or as a starting point for your configuration.
-
-The `qtoggleserver.conf.sample` file provides a minimal configuration file with the default values. You can also find it in your `share/qtoggleserver/extra` folder (whose location depends on the way you installed qToggleServer).
