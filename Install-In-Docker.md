@@ -27,7 +27,9 @@ On your Docker machine, simply run:
 
 Flags `-it` will start an interactive process on your terminal, while `--rm` will remove the container after you're done. You'll be able to observe the server log on your terminal. When you're done playing with it, just hit Ctrl+C.
 
-Now point your browser to `http://localhost:8888` and you should be presented with a login screen. Follow the [[Getting Started]] page for next steps. Keep in mind though that everything you do in this session is temporary and that your changes will be lost when you exit the container.
+Now point your browser to `http://localhost:8888` and you should be presented with a login screen. Follow the [[Getting Started]] page for next steps.
+
+:warning: Keep in mind that everything you do in this session is temporary and that your changes will be lost when you exit the container.
 
 
 ## Production-ready Setup
