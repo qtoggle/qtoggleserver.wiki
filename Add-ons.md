@@ -1,10 +1,10 @@
 * [About](#about)
+* [Official Add-ons](#official-add-ons)
 * [Installation](#installation)
     * [Installing From PyPI](#installing-from-pypi)
     * [Installing From URL](#installing-from-url)
     * [Installing From Git](#installing-from-git)
     * [Installing From Local Archive](#installing-from-local-archive)
-* [Official Add-ons](#official-add-ons)
 * [Creating New Add-ons](#creating-new-add-ons)
 
 ---
@@ -13,6 +13,35 @@
 ## About
 
 Add-ons are Python packages that can be installed along with qToggleServer to extend its functionality. Add-ons usually provide drivers for peripherals or bridges between qToggleServer and other services.
+
+
+## Official Add-ons
+
+While this is by no means a complete list of available add-ons, you can find here the add-ons that are maintained by the qToggle Team.
+
+### [`qtoggleserver-eq3bt`](https://github.com/qtoggle/qtoggleserver-eq3bt)
+
+Provides Eqiva eQ-3 bluetooth thermostat support for qToggleServer.
+
+### [`qtoggleserver-rpigpio`](https://github.com/qtoggle/qtoggleserver-rpigpio)
+
+Provides a qToggleServer driver for Raspberry Pi GPIOs.
+
+### [`qtoggleserver-paradox`](https://github.com/qtoggle/qtoggleserver-paradox)
+
+Provides a set of drivers to control your Paradox alarm with qToggleServer.
+
+### [`qtoggleserver-dallastemp`](https://github.com/qtoggle/qtoggleserver-dallastemp)
+
+Provides Dallas DS18B20 temperature sensor support for qToggleServer.
+
+### [`qtoggleserver-pushover`](https://github.com/qtoggle/qtoggleserver-pushover)
+
+Provides push notifications for qToggleServer via [Pushover](https://pushover.net/).
+
+### [`qtoggleserver-thingspeak`](https://github.com/qtoggle/qtoggleserver-thingspeak)
+
+Allows sending values from qToggleServer to [ThingSpeak](https://thingspeak.com/).
 
 
 ## Installation
@@ -69,35 +98,6 @@ If you have the package archive file locally, on your filesystem, run:
 For example, the following command installs `qtoggleserver-rpigpio` from a local archive:
 
     $ pip install /home/user/Downloads/qtoggleserver-rpigpio-1.0.2.tar.gz
-
-
-## Official Add-ons
-
-While this is by no means a complete list of available add-ons, you can find here the add-ons that are maintained by the qToggle Team.
-
-### [`qtoggleserver-eq3bt`](https://github.com/qtoggle/qtoggleserver-eq3bt)
-
-Provides Eqiva eQ-3 bluetooth thermostat support for qToggleServer.
-
-### [`qtoggleserver-rpigpio`](https://github.com/qtoggle/qtoggleserver-rpigpio)
-
-Provides a qToggleServer driver for Raspberry Pi GPIOs.
-
-### [`qtoggleserver-paradox`](https://github.com/qtoggle/qtoggleserver-paradox)
-
-Provides a set of drivers to control your Paradox alarm with qToggleServer.
-
-### [`qtoggleserver-dallastemp`](https://github.com/qtoggle/qtoggleserver-dallastemp)
-
-Provides Dallas DS18B20 temperature sensor support for qToggleServer.
-
-### [`qtoggleserver-pushover`](https://github.com/qtoggle/qtoggleserver-pushover)
-
-Provides push notifications for qToggleServer via [Pushover](https://pushover.net/).
-
-### [`qtoggleserver-thingspeak`](https://github.com/qtoggle/qtoggleserver-thingspeak)
-
-Allows sending values from qToggleServer to [ThingSpeak](https://thingspeak.com/).
 
 
 ## Creating New Add-ons
