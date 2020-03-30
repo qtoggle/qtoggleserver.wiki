@@ -171,7 +171,9 @@ Groups options that control the persistence layer (the data storage engine).
 
 #### `persist.driver`
 
-Sets the persistence driver. It is given as a Python path to the driver class. qToggleServer comes with the following drivers (although others may be provided via add-ons):
+Sets the persistence driver. It is given as a Python path to the driver class. Any extra fields under `persist` are supplied as parameters to the driver.
+
+qToggleServer comes with the following drivers (although others may be provided via add-ons):
 
  * JSON file (`qtoggleserver.drivers.persist.JSONDriver`)
  
@@ -274,9 +276,13 @@ Sets a command to be run when IP configuration is updated via API. The command i
 
 Defaults to `null`, which disables IP configuration support.
 
-#### `system.fwupdate_driver`
+#### `system.fwupdate`
 
-Sets the firmware update driver. It is given as a Python path to the driver class.
+Controls the firmware update support.
+
+#### `system.fwupdate.driver`
+
+Sets the firmware update driver. It is given as a Python path to the driver class. Any extra fields under `persist` are supplied as parameters to the driver.
 
 Defaults to `null`, which disables firmware updating.
 
