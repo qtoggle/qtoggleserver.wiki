@@ -18,7 +18,7 @@
 
 ## Why Docker?
 
-Using docker probably the easiest way to try out qToggleServer without altering your system or installing otherwise unnecessary packages.
+Using docker is probably the easiest way to try out qToggleServer without altering your system or installing otherwise unnecessary packages.
 
 Another use case for a dockerized qToggleServer is when you already have other services running in Docker containers on your server and you want to add qToggleServer to your stack.
 
@@ -27,9 +27,9 @@ Another use case for a dockerized qToggleServer is when you already have other s
 
 On your Docker machine, simply run:
 
-    $ docker run -it --rm qtoggle/qtoggleserver:stable
+    $ docker run -it --rm -p 8888:8888 qtoggle/qtoggleserver:stable
 
-Flags `-it` will start an interactive process on your terminal, while `--rm` will remove the container after you're done. You'll be able to observe the server log on your terminal. When you're done playing with it, just hit Ctrl+C.
+Flags `-it` will start an interactive process on your terminal, while `--rm` will remove the container after you're done. `-p 8888:8888` exposes and publishes internal port `8888` to host's port `8888`. You'll be able to observe the server log on your terminal. When you're done playing with it, just hit Ctrl+C.
 
 Now point your browser to `http://localhost:8888` and you should be presented with a login screen. Follow the [[Getting Started]] page for next steps.
 
@@ -47,7 +47,7 @@ If you want to run qToggleServer in a production environment, you'll have to:
 
 All qToggleServer data (configuration, database, add-ons) lives in `/data` inside your container. Use `-v` when running your container to pass it as a volume associated to a path on your host machine:
 
-    $ docker run -it --rm \
+    $ docker run -it --rm -p 8888:8888 \
                  -v /path/on/host/qtoggleserver-data:/data \
                  qtoggle/qtoggleserver:stable
 
@@ -61,7 +61,7 @@ After changing the configuration file, you need to restart the container. If you
 
 You should set the timezone of your container by passing the `TZ` environment variable using `-e`:
 
-    $ docker run -it --rm \
+    $ docker run -it --rm -p 8888:8888 \
                  -v /path/on/host/qtoggleserver-data:/data \
                  -e TZ=Europe/Berlin \
                  qtoggle/qtoggleserver:stable
@@ -76,7 +76,7 @@ For larger setups, Redis persistence driver is highly recommended. See [[qtoggle
 
 Available versions correspond to Docker image tags. For example, if you want to run version `0.17.1` instead of the current stable version, use:
 
-    $ docker run -it --rm \
+    $ docker run -it --rm -p 8888:8888 \
                  -v /path/on/host/qtoggleserver-data:/data \
                  -e TZ=Europe/Berlin \
                  qtoggle/qtoggleserver:0.17.1
@@ -87,7 +87,7 @@ The `stable` tag always corresponds to the current (most recent) stable version,
 
 When you're with the configuration and you're happy with the way qToggleServer container runs, you should remove `-it` and `--rm` command-line switches from the run command so that the container starts in *detached* (background) mode. It is a good idea to give the container a specific name, for later reference:
 
-    $ docker run --name=qtoggleserver \
+    $ docker run --name=qtoggleserver -p 8888:8888 \
                  -v /path/on/host/qtoggleserver-data:/data \
                  -e TZ=Europe/Berlin \
                  qtoggle/qtoggleserver:stable
