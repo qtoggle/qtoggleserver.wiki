@@ -1,12 +1,16 @@
 * [Why Docker?](#why-docker)
 * [Try-out qToggleServer](#try-out-qtoggleserver)
 * [Production-ready Setup](#production-ready-setup)
+    * [Data Volume](#data-volume)
     * [Configuration File](#configuration-file)
     * [Timezone](#timezone)
-    * [JSON Data File](#json-data-file)
+    * [Persistence Driver](#persistence-driver)
     * [Versions](#versions)
+    * [Detached Mode](#detached-mode)
+* [Installing Add-ons](#installing-addons)
 * [Using `docker-compose`](#using-docker-compose)
     * [Simple Example](#simple-example)
+    * [Running `docker-compose`](#running-docker-compose)
     * [Redis](#redis)
 
 ---
@@ -35,41 +39,78 @@ Now point your browser to `http://localhost:8888` and you should be presented wi
 ## Production-ready Setup
 
 If you want to run qToggleServer in a production environment, you'll have to:
+ * use a persisted volume, so that your data is properly saved
  * supply your configuration instead of relying on defaults
- * use the appropriate persistence mechanism (database) so that your data is properly saved
+ * run the container in detached (background) mode
+
+### Data Volume
+
+All qToggleServer data (configuration, database, add-ons) lives in `/data` inside your container. Use `-v` when running your container to pass it as a volume associated to a path on your host machine:
+
+    $ docker run -it --rm \
+                 -v /path/on/host/qtoggleserver-data:/data \
+                 qtoggle/qtoggleserver:stable
 
 ### Configuration File
 
-Place your [[qtoggleserver.conf]] in your desired configuration folder. Then use `-v` when running your container to pass it as a volume accessible at `/etc/qtoggleserver.conf`:
+When you run the container for the first time, it will place the default configuration file in `etc/qtoggleserver.conf`, on the data volume. You can edit it or use your own [[qtoggleserver.conf]]. 
 
-    $ docker run -v /path/to/qtoggleserver.conf:/etc/qtoggleserver.conf qtoggle/qtoggleserver:stable
+After changing the configuration file, you need to restart the container. If you started it with `-it` (i.e. in foreground), you can simply hit Ctrl+C and start it again.
 
 ### Timezone
 
-You can set the timezone of your container by passing the `TZ` environment variable using `-e`:
+You should set the timezone of your container by passing the `TZ` environment variable using `-e`:
 
-    $ docker run -v /path/to/qtoggleserver.conf:/etc/qtoggleserver.conf \
-                 -e TZ=Europe/Berlin qtoggle/qtoggleserver:stable
+    $ docker run -it --rm \
+                 -v /path/on/host/qtoggleserver-data:/data \
+                 -e TZ=Europe/Berlin \
+                 qtoggle/qtoggleserver:stable
 
-### JSON Data File
+### Persistence Driver
 
-By default, qToggleServer uses a JSON file to save data that needs to be persisted. You'll need to use `-v` to pass it as a volume accessible at `/qtoggleserver-data.json`:
+By default, qToggleServer uses a JSON file to save data that needs to be persisted. You'll find it under the name `qtoggleserver-data.json` on the data volume.
 
-    $ docker run -v /path/to/qtoggleserver.conf:/etc/qtoggleserver.conf \
-                 -v /path/to/qtoggleserver-data.json:/qtoggleserver-data.json \
-                 -e TZ=Europe/Berlin qtoggle/qtoggleserver:stable
-
-For larger setups, Redis persistence driver is highly recommended.
+For larger setups, Redis persistence driver is highly recommended. See [[qtoggleserver.conf|qtoggleserver.conf#persist]] for details on how to configure the persistence driver. If in doubt, use [`docker-compose`](#using-docker-compose) to run the qToggleServer service along with a Redis service.
 
 ### Versions
 
 Available versions correspond to Docker image tags. For example, if you want to run version `0.17.1` instead of the current stable version, use:
 
-    $ docker run -v /path/to/qtoggleserver.conf:/etc/qtoggleserver.conf \
-                 -v /path/to/qtoggleserver-data.json:/qtoggleserver-data.json \
-                 -e TZ=Europe/Berlin qtoggle/qtoggleserver:0.17.1
+    $ docker run -it --rm \
+                 -v /path/on/host/qtoggleserver-data:/data \
+                 -e TZ=Europe/Berlin \
+                 qtoggle/qtoggleserver:0.17.1
 
 The `stable` tag always corresponds to the current (most recent) stable version, while `latest` represents the latest release, including beta versions.
+
+### Detached Mode
+
+When you're with the configuration and you're happy with the way qToggleServer container runs, you should remove `-it` and `--rm` command-line switches from the run command so that the container starts in *detached* (background) mode. It is a good idea to give the container a specific name, for later reference:
+
+    $ docker run --name=qtoggleserver \
+                 -v /path/on/host/qtoggleserver-data:/data \
+                 -e TZ=Europe/Berlin \
+                 qtoggle/qtoggleserver:stable
+
+If you want to stop it (gracefully, using SIGTERM), just run:
+
+    $ docker kill -s TERM qtoggleserver
+
+
+## Installing Add-ons
+
+To install [[Add-ons]] or other Python packages, or to run any other desired command, just start a new container with an interactive shell as command:
+
+    $ docker run -it --rm \
+             -v /path/on/host/qtoggleserver-data:/data \
+             qtoggle/qtoggleserver:stable \
+             /bin/bash
+
+You can now use `pip` to install Python packages. Your packages will be installed in the already activated virtual environment which lives on the data volume:
+
+    # pip install <package>
+
+Don't forget to restart the qToggleServer main container.
 
 
 ## Using `docker-compose`
@@ -85,15 +126,28 @@ services:
   qtoggleserver:
     image: qtoggle/qtoggleserver:stable
     volumes:
-      - /path/to/qtoggleserver.conf:/etc/qtoggleserver.conf
-      - /path/to/qtoggleserver-data.json:/qtoggleserver-data.json
+      - /path/to/host/qtoggleserver-data:/data
     environment:
-      - TZ=Europe/Berling
+      - TZ=Europe/Berlin
 ```
+
+### Running `docker-compose`
+
+To start `docker-compose`, just run the following command in the folder where your `docker-compose.yml` lives:
+
+    $ docker-compose up
+
+This will start it in foreground. You can terminate it with Ctrl+C. Add the `-d` option to start it in detached (background) mode:
+
+    $ docker-compose up -d
+
+You can terminate it by running:
+
+    $ docker-compose down
 
 ### Redis
 
-Adding a redis service is usually a good idea. Make sure you have set the Redis persistence driver in your [qtoggleserver.conf](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf#persist) file and that the `host` driver parameter is set to `redis`.
+Adding a redis service is usually a good idea. Make sure you have set the Redis persistence driver in your [[qtoggleserver.conf|qtoggleserver.conf#persist]] file and that the `host` driver parameter is set to `redis`.
 
 Then you can add the `redis` service to your `docker-compose.yml`:
 
@@ -104,12 +158,11 @@ services:
   qtoggleserver:
     image: qtoggle/qtoggleserver:stable
     volumes:
-      - /path/to/qtoggleserver.conf:/etc/qtoggleserver.conf
-      - /path/to/qtoggleserver-data.json:/qtoggleserver-data.json
+      - /path/to/host/qtoggleserver-data:/data
     environment:
       - TZ=Europe/Berlin
   redis:
     image: redis:alpine
     volumes:
-      - /path/to/qtoggleserver-data:/data
+      - /path/to/host/qtoggleserver-data:/data
 ```
