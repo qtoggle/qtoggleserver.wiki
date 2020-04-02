@@ -102,9 +102,9 @@ If you want to stop it (gracefully, using SIGTERM), just run:
 To install [[Add-ons]] or other Python packages, or to run any other desired command, just start a new container with an interactive shell as command:
 
     $ docker run -it --rm \
-             -v /path/on/host/qtoggleserver-data:/data \
-             qtoggle/qtoggleserver:stable \
-             /bin/bash
+                 -v /path/on/host/qtoggleserver-data:/data \
+                 qtoggle/qtoggleserver:stable \
+                 /bin/bash
 
 You can now use `pip` to install Python packages. Your packages will be installed in the already activated virtual environment which lives on the data volume:
 
