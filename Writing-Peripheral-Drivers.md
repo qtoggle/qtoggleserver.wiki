@@ -25,7 +25,7 @@
 
 ## What Is A Peripheral
 
-The [qToggle API](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0) allows a device to expose *ports*. These ports are often ways to communicate with peripherals physically or logically attached to the device.
+The [qToggle API](https://github.com/qtoggle/docs/wiki/API-Specifications) allows a device to expose *ports*. These ports are often ways to communicate with peripherals physically or logically attached to the device.
 
 While a GPIO pin may be represented by a single boolean port, a Bluetooth thermostat or a 1-wire temperature & humidity sensor may require multiple ports to represent their state. These multiple ports must be managed together since they share way they communicate with the peripheral.
 
