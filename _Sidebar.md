@@ -10,6 +10,7 @@
  * [[qtoggleserver.conf]]
  * [[Port Drivers]]
  * [[Add-ons]]
+ * [[Hub Setup]]
 
 #### Usage
  * [[Web App]]
