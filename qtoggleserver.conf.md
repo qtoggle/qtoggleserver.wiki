@@ -304,7 +304,7 @@ Defaults to `false`.
 
 #### `slaves`
 
-Groups options that control the [master/slave](https://github.com/qtoggle/docs/wiki/Master-Slave-Operation) operating mode.
+Groups options that control the [master/slave](https://github.com/qtoggle/docs/wiki/Master-Slave-Operation-1.0) operating mode.
 
 #### `slaves.enabled`
 
