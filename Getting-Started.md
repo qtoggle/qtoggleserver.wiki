@@ -1,5 +1,7 @@
  * [About](#about)
  * [Installation](#installation)
+     * [qtoggleserver.conf](#qtoggleserver.conf)
+     * [System Settings](#system-settings)
  * [Configuration](#configuration)
  * [Next Steps](#next-steps)
 
@@ -28,8 +30,6 @@ After making sure that you can access and log into the [[web app|Web-App]], you 
 qToggleServer reads its basic configuration from [`qtoggleserver.conf`](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf). The location of the file depends on the installation method.
 
 One thing that you'll want to configure is the persistence driver. By default, qToggleServer uses a simple JSON file to save data. If your setup is fairly small, a JSON file should be good enough; just make sure though to specify your `persist.file_path`. If however you have bigger plans for your qToggleServer instance, you'll want to use Redis as persistence driver.
-
-- installing addons (link to docker page and addons page)
 
 ### System Settings
 
