@@ -17,7 +17,7 @@ You'll now have a command called `qtoggleserver` that will start the server with
 
     $ qtoggleserver
 
-Use the sample `qtoggleserver.conf` file to create your own [[configuration|qtoggleserver.conf]\:
+Use the sample `qtoggleserver.conf` file to create your own [[configuration|qtoggleserver.conf]]:
 
     $ mkdir -p /path/to/your-env/etc
     $ cp /path/to/your-env/share/qtoggleserver/extra/qtoggleserver.conf.sample /path/to/your-env/etc/qtoggleserver.conf
@@ -30,3 +30,23 @@ You should be able to access the [[web app|Web App]] by pointing your browser to
 
 
 ## System-wide Installation
+
+Since you'll be installing packages directly on your system, the following commands are assumed to be run as `root` (i.e. with `sudo`).
+
+Install qToggleServer using `pip`:
+
+    # pip install qtoggleserver
+
+You'll now have a command called `qtoggleserver` that will start the server with a default configuration, in foreground (hit Ctrl+C to stop it):
+
+    # qtoggleserver
+
+Use the sample `qtoggleserver.conf` file to create your own [[configuration|qtoggleserver.conf]]:
+
+    # cp /usr/share/qtoggleserver/extra/qtoggleserver.conf.sample /etc/qtoggleserver.conf
+
+Now start the server, supplying your configuration file:
+
+    # qtoggleserver -c /etc/qtoggleserver.conf
+
+You should be able to access the [[web app|Web App]] by pointing your browser to `http://localhost:8888`. Use `admin` and empty password when prompted for login.
