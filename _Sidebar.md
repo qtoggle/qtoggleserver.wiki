@@ -1,7 +1,6 @@
 #### [Home](https://github.com/qtoggle/qtoggleserver/wiki)
 
 #### [[Getting Started]]
- * [[Install On Linux]]
  * [[Install In Docker]]
  
 #### Configuration
