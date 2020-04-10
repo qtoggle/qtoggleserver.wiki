@@ -1,6 +1,6 @@
  * [About](#about)
  * [Installation](#installation)
-     * [qtoggleserver.conf](#qtoggleserver.conf)
+     * [qtoggleserver.conf](#qtoggleserverconf)
      * [System Settings](#system-settings)
  * [Configuration](#configuration)
  * [Next Steps](#next-steps)
