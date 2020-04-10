@@ -15,7 +15,7 @@ This page will guide you through the setup procedure of a qToggleServer instance
 
 Depending on your system and requirements, you'll have to choose among serveral installation methods:
  * [[Installation in Docker|Install-In-Docker]] is desirable if you run [Docker](https://www.docker.com/)
- * [[qToggleOS]](https://github.com/qtoggle/qtoggleos) is the recommended variant if you want to run qToggleServer on a Raspberry Pi board
+ * [qToggleOS](https://github.com/qtoggle/qtoggleos) is the recommended variant if you want to run qToggleServer on a Raspberry Pi board
  * [[Python Package Installation]] method can be used if you want to install the qToggleServer Python package on your system
 
 
