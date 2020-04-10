@@ -1,3 +1,10 @@
+* [About](#about)
+* [Virtual Environment Installation](#virtual-environment-installation)
+* [System-wide Installation](#system-wide-installation)
+
+---
+
+
 ## About
 
 qToggleServer is distributed as a regular Python package, published on [PyPI](https://pypi.org/project/qtoggleserver/). As long as your system runs a recent version of Python (at least 3.6), you can install it using `pip`.
@@ -5,7 +12,11 @@ qToggleServer is distributed as a regular Python package, published on [PyPI](ht
 
 ## Virtual Environment Installation
 
-First create and activate a virtual environment (you may need to install it first):
+Unless you have it already, you'll need to install `virtualenv` (use `sudo` to run as `root` if needed):
+
+    # pip install virtualenv
+
+Create and activate a virtual environment; if in doubt, you can choose a path inside your home directory:
 
     $ virtualenv /path/to/your-env && source /path/to/your-env/bin/activate
 
