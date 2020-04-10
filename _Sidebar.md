@@ -2,6 +2,7 @@
 
 #### [[Getting Started]]
  * [[Install In Docker]]
+ * [[Python Package]]
  
 #### Configuration
  * [[qtoggleserver.conf]]
