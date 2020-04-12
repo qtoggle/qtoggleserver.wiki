@@ -21,7 +21,6 @@ The app should be fairly easy to use, once you're familiar with qToggle. You can
 
 [[/images/frame-app-login.png]]
 
-
 Use `admin` with empty password, the first time you're asked for login.
 
 :warning: It is **highly recommended** that you set proper passwords int the [Settings](#settings) page of the app.
@@ -30,12 +29,11 @@ Use `admin` with empty password, the first time you're asked for login.
 
 The dashboard section is probably where you'll spend most of your time when using qToggleServer. Here you can create *panels* and *groups* of panels:
 
-[[/images/frame-app-panel-add.png]]
-[[/images/frame-app-panel-menu.png]]
+[[/images/frame-app-panel.png]]
 
 In panel *edit mode*, you can add, move around, resize, remove and configure *widgets*:
 
-[[/images/frame-app-panel-edit-mode.png]]
+[[/images/frame-app-panel-edit.png]]
 
 Widgets usually require selecting one or more ports, whose values will be displayed and/or changed by the widget upon interaction:
 
@@ -47,15 +45,13 @@ The ports section is only accessible to administrators and allows adding, removi
 
 If you have slave devices management enabled in your [qtoggleserver.conf](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf#slaves) (by default they are enabled), you'll have to first select the device whose ports you'll be editing. The first device in the list represents the hub (master device) itself.
 
-[[/images/frame-app-ports-list.png]]
-[[/images/frame-app-ports-port-form.png]]
+[[/images/frame-app-ports.png]]
 
 ### Devices
 
 The ports section is only accessible to administrators and allows adding, removing and configuring slave devices.
 
-[[/images/frame-app-devices-list.png]]
-[[/images/frame-app-devices-device-form.png]]
+[[/images/frame-app-devices.png]]
 
 ### Settings
 
