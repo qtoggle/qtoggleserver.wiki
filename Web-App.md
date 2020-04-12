@@ -1,4 +1,17 @@
 
+* [About](#about)
+* [Installing The App](#installing-the-app)
+* [Usage](#usage)
+     * [Login](#login)
+     * [Dashboard](#dashboard)
+     * [Ports](#ports)
+     * [Devices](#devices)
+     * [Settings](#settings)
+* [Updating](#updating)
+
+---
+
+
 ## About
 
 qToggleServer comes with a friendly user interface (also called *frontend*) which comes in the form of a [*progressive web application*](https://en.wikipedia.org/wiki/Progressive_web_application). It is designed to be used on smartphones, tablets and just as well on laptops/desktop machines.
