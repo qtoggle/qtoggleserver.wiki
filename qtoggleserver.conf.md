@@ -276,6 +276,44 @@ Sets a command to be run when IP configuration is updated via API. The command i
 
 Defaults to `null`, which disables IP configuration support.
 
+#### `system.storage.path`
+
+Sets the path on disk/flash that will be monitored for usage.
+
+Defaults to `null`, which disables storage monitoring.
+
+#### `system.temperature.get_cmd`
+
+Sets a command to be run to obtain the current core temperature. The command is expected to write the configuration to standard output, in the following format:
+
+    QS_VALUE=<temp_celsius>
+    
+Defaults to `null`, which disables reading temperature using a command.
+
+#### `system.temperature.sensor_name`
+
+Configures the sensor name to read the temperature from, as indicated by `/sys/class/hwmon/hwmon*/name`.
+
+Defaults to `null`, which disables temperature reading from sensors exposed by `/sys/class/hwmon`.
+
+#### `system.temperature.sensor_index`
+
+Configures the sensor number to read the temperature from, as indicated by `/sys/class/hwmon/hwmon*/temp*_input`. Sensor index starts at `0`, while `temp*_input` file starts at `1`.
+
+Defaults to `0`.
+
+#### `system.temperature.min`
+
+Sets the minimum possible temperature.
+
+Defaults to `null`, which disables minimum temperature value.
+
+#### `system.temperature.max`
+
+Sets the maximum possible temperature.
+
+Defaults to `null`, which disables maximum temperature value.
+
 #### `system.fwupdate`
 
 Controls the firmware update support.
