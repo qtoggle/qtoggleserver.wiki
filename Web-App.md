@@ -34,7 +34,9 @@ The app should be fairly easy to use, once you're familiar with qToggle. You can
 
 [[/images/frame-app-login.png]]
 
-Use `admin` with empty password, the first time you're asked for login.
+Upon first visit, you should be prompted to install the app. Being a PWA, you'll simply have to *add the app to homescreen*. After having it installed, you can find it through your apps as well as uninstall it at any time.
+
+When prompted for login for the first time, use `admin` with empty password.
 
 :warning: It is **highly recommended** that you set proper passwords int the [Settings](#settings) page of the app.
 
