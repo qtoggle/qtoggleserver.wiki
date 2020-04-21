@@ -304,15 +304,15 @@ Defaults to `0`.
 
 #### `system.temperature.min`
 
-Sets the minimum possible temperature.
+Sets the minimum possible temperature. If `null`, disables minimum limit.
 
-Defaults to `null`, which disables minimum temperature value.
+Defaults to `0`.
 
 #### `system.temperature.max`
 
 Sets the maximum possible temperature.
 
-Defaults to `null`, which disables maximum temperature value.
+Defaults to `100`. If `null`, disables maximum limit.
 
 #### `system.fwupdate`
 
