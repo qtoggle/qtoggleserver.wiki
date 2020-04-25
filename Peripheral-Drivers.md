@@ -22,7 +22,7 @@ qToggleServer introduces the concept of *peripheral* to make it easier to manage
 A peripheral driver creates one ore more ports that correspond to the same peripheral and that will be exposed by the server. Peripheral drivers indicate:
 
  * the name of the peripheral, normally supplied by the user, which becomes part of the ids of exposed ports
- * the exposed ports, similarly to a [[port driver]]
+ * the exposed ports, similarly to a [port driver|Port-Drivers]
  * what actually happens when values are written to or read from ports
 
 For example, [qtoggleserver-paradox](https://github.com/qtoggle/qtoggleserver-paradox) provides a driver that will create ports for indicated areas & zones of a Paradox alarm installation.
@@ -34,7 +34,7 @@ Peripheral drivers provided by qToggleServer are found in the `qtoggleserver/dri
 
 External peripheral drivers may be provided by [add-ons](Addons), shipped via Python packages that usually go into your Python virtual environment or directly into your system's Python site packages path.
 
-User-provided port drivers can be placed in any folder covered by the Python interpreter path. The `PYTHONPATH` environment variable can be adjusted to include custom paths.
+User-provided drivers can be placed in any folder covered by the Python interpreter path. The `PYTHONPATH` environment variable can be adjusted to include custom paths.
 
 
 ## Installing And Using Peripheral Drivers

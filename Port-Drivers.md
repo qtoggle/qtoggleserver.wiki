@@ -26,7 +26,7 @@ Port drivers provided by qToggleServer are found in the `qtoggleserver/drivers/p
 
 External port drivers may be provided by [add-ons](Addons), shipped via Python packages that usually go into your Python virtual environment or directly into your system's Python site packages path.
 
-User-provided port drivers can be placed in any folder covered by the Python interpreter path. The `PYTHONPATH` environment variable can be adjusted to include custom paths.
+User-provided drivers can be placed in any folder covered by the Python interpreter path. The `PYTHONPATH` environment variable can be adjusted to include custom paths.
 
 
 ## Installing And Using Port Drivers
