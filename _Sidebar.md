@@ -7,6 +7,7 @@
 #### Configuration
  * [[qtoggleserver.conf]]
  * [[Port Drivers]]
+ * [[Peripheral Drivers]]
  * [[Add-ons]]
  * [[Hub Setup]]
 
