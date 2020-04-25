@@ -14,6 +14,7 @@
     * [`webhooks`](#webhooks)
     * [`reverse`](#reverse)
     * [`event_handlers`](#event_handlers)
+    * [`peripherals`](#peripherals)
     * [`ports`](#ports)
     * [`port_mappings`](#port_mappings)
 
@@ -418,9 +419,17 @@ Each dictionary contains at least one mandatory option named `driver`, represent
 
 Defaults to `[]`.
 
+#### `peripherals`
+
+This is a list of dictionaries containing peripherals to be added to qToggleServer.
+
+Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the peripheral class. The rest of the options are passed as arguments to the class constructor.
+
+Defaults to `[]`.
+
 #### `ports`
 
-This is a list of dictionaries containing ports to be added to the qToggleServer 
+This is a list of dictionaries containing ports to be added to qToggleServer.
 
 Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the port class. The rest of the options are passed as arguments to the class constructor.
 
