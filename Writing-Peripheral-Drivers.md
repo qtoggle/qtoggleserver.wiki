@@ -5,7 +5,7 @@
     * [Temperature Port Class](#temperature-port-class)
     * [Humidity Port Class](#humidity-port-class)
     * [Base Peripheral Port Class](#base-peripheral-port-class)
-    * [Extra Parameters](#extra-parameters)
+    * [Extra Port Parameters](#extra-port-parameters)
     * [Custom Port IDs](#custom-port-ids)
     * [Enabling And Disabling](#enabling-and-disabling)
     * [Online And Offline](#online-and-offline)
@@ -29,7 +29,7 @@ The [qToggle API](https://github.com/qtoggle/docs/wiki/API-Specifications) allow
 
 While a GPIO pin may be represented by a single boolean port, a Bluetooth thermostat or a 1-wire temperature & humidity sensor may require multiple ports to represent their state. These multiple ports must be managed together since they share way they communicate with the peripheral.
 
-To make it easier to manage multiple ports corresponding to the same peripheral, qToggleServer offers the [`peripheral`](https://github.com/qtoggle/qtoggleserver/blob/master/qtoggleserver/lib/peripheral.py) module.
+To make it easier to manage multiple ports corresponding to the same peripheral, qToggleServer offers the [`peripherals`](https://github.com/qtoggle/qtoggleserver/blob/master/qtoggleserver/peripherals) package.
 
 
 ## A Complete Peripheral Driver
@@ -45,7 +45,7 @@ Our driver will live in a module called `serialth.py` and we're going to use the
 import serial
 import time
 
-from qtoggleserver.lib.peripheral import Peripheral
+from qtoggleserver.peripherals import Peripheral
 
 
 class SerialTH(Peripheral):
@@ -53,15 +53,16 @@ class SerialTH(Peripheral):
     TIMEOUT = 0.1       # In seconds
     QUERY_INTERVAL = 5  # In seconds
 
-    def __init__(self, address, name):
+    def __init__(self, name, serial_port):
         # Open serial port
-        self._serial = serial.Serial(address, self.BAUD_RATE, timeout=self.TIMEOUT)
+        self._serial = serial.Serial(serial_port, self.BAUD_RATE, timeout=self.TIMEOUT)
+        self._serial_port = serial_port
 
         # Remember last queried values
         self._last_query_time = 0
         self._last_values = (None, None)
 
-        super().__init__(address, name)
+        super().__init__(name)
 
     def query(self):
         # Send the request
@@ -85,11 +86,9 @@ class SerialTH(Peripheral):
         return self._last_values
 ```
 
-Each peripheral instance has an `address`. The `address` attribute is a string, but its significance and format are specific to each peripheral class. However, it must uniquely identify the actual peripheral we're talking to. In our case, using the serial port path as address seems apropriate, since we can't have more than one peripheral attached to a UART serial port.
+Each peripheral has a `name`. Names are normally given by the user of your driver (e.g. `kitchen_thermometer`) and will be used later, when building associated port ids. We also need to pass the `serial_port` as parameter, to allow the user to specify their serial port, instead of hardcoding it.
 
-Peripherals also have a `name`. Names are normally given by the user of your driver (e.g. `kitchen_thermometer`) and will be used later, when building associated port ids.
-
-We define a `query` method that offers a very simple implementation of the above text protocol. It returns a tuple with (temperature, humidity) pair. The `get_values` method ensures values are queried at every 5 seconds.
+We define a `query` method that offers a very simple implementation of the above text protocol. It returns a tuple with (temperature, humidity) pair. The `get_values` method ensures values are queried every 5 seconds.
 
 ### Temperature Port Class
 
@@ -97,12 +96,10 @@ The peripheral class above does nothing by itself. We have to define port classe
 
 ##### `serialth.py:`
 ``` python
-from qtoggleserver.lib.peripheral import Peripheral, PeripheralPort
+from qtoggleserver.peripherals import Peripheral, PeripheralPort
 ...
 
 class Temperature(PeripheralPort):
-    PERIPHERAL_CLASS = SerialTH
-    
     TYPE = 'number'
     WRITABLE = False
     ID = 'temperature'
@@ -112,27 +109,36 @@ class Temperature(PeripheralPort):
         return [0]
 ```
 
-Peripheral ports must inherit from `PeripheralPort`. They must also have a class attribute called `PERIPHERAL_CLASS` that points to their associated peripheral class.
+Peripheral ports must inherit from `PeripheralPort`. Peripheral ports have a `get_peripheral()` that will return their associated peripheral instance. But how do we associate the port to the peripheral? We have to define the `make_port_args` method inside the our peripheral class. It will return a list of port classes to be associated to the peripheral:
 
-Peripheral ports have a `get_peripheral()` that will return their associated peripheral instance. The default constructor of a peripheral port takes at least the following arguments: `address` and `peripheral_name`, the latter being optional. Knowing that the `address` uniquely identifies a peripheral, based on the supplied `address`, a new peripheral instance will be created or an already existing one will be used to associate to this port.
+##### `serialth.py:`
+``` python
+...
+class SerialTH(Peripheral):
+    ...
+    def make_port_args(self):
+        return [
+            Temperature
+        ]
+    ...
+```
 
-Any extra keyword arguments received by the constructor will be passed to the peripheral constructor, if a new peripheral instance is created.
-
-Now let's actually use our new driver. Add the temperature port in your `qtoggleserver.conf` file (assuming `serialth.py` is somewhere in qToggleServer's Python path):
+Now let's actually use our new driver. Add the peripheral driver in your `qtoggleserver.conf` file (assuming `serialth.py` is somewhere in qToggleServer's Python path):
 
 ##### `qtoggleserver.conf:`
-``` javascript
+``` ini
 ...
-ports = [
+peripherals = [
     {
-        driver = "serialth.Temperature"
-        address = "/dev/ttyUSB0"
+        driver = "serialth.SerialTH"
+        name = "my_sensor"
+        serial_port = "/dev/ttyUSB0"
     }
 ]
 ...
 ```
 
-This will give you a read-only port called `temperature`.
+This will give you a read-only port with the id `my_sensor.temperature`.
 
 ### Humidity Port Class
 
@@ -141,33 +147,31 @@ Let's now write a class for the humidity:
 ##### `serialth.py:`
 ``` python
 class Humidity(PeripheralPort):
-    PERIPHERAL_CLASS = SerialTH
-
     TYPE = 'number'
     WRITABLE = False
-    ID = 'temperature'
+    ID = 'humidity'
 
     async def read_value(self):
         values = self.get_peripheral().get_values()
         return values[1]
 ```
 
-Add it to your `qtoggleserver.conf`:
+Don't forget to add it to peripheral's `make_port_args`:
 
-##### `qtoggleserver.conf:`
-``` javascript
+##### `serialth.py:`
+``` python
 ...
-ports = [
+class SerialTH(Peripheral):
     ...
-    {
-        driver = "serialth.Humidity"
-        address = "/dev/ttyUSB0"
-    }
-]
-...
+    def make_port_args(self):
+        return [
+            Temperature,
+            Humidity
+        ]
+    ...
 ```
 
-This will give you a second port called `humidity`. They will share the same peripheral instance, having the same `address`.
+This will give you a second port called `my_sensor.humidity`. They will share the same peripheral instance.
 
 ### Base Peripheral Port Class
 
@@ -175,8 +179,6 @@ Even though the code so far isn't big, we don't like duplicated code and we pref
 
 ``` python
 class SerialTHPort(PeripheralPort):
-    PERIPHERAL_CLASS = SerialTH
-
     TYPE = 'number'
     WRITABLE = False
     
@@ -197,101 +199,94 @@ class Humidity(SerialTHPort):
     VALUE_INDEX = 1
 ```
 
-### Extra Parameters
+### Extra Port Parameters
 
-Suppose now that we want to specify the baud rate when configuring the port. We'll define it as an argument to the port class constructor which will pass it on to the peripheral:
+Suppose now that we want to specify a configurable offset to be added to the port values. We'll define corresponding arguments to the peripheral class constructor, given that users can only configure peripherals, not peripheral ports:
 
 ##### `serialth.py:`
 ``` python
+...
 class SerialTH(Peripheral):
-    TIMEOUT = 0.1       # In seconds
-    QUERY_INTERVAL = 5  # In seconds
-
-    def __init__(self, address, name, serial_baud):
-        # Open serial port
-        self._serial = serial.Serial(address, serial_baud, timeout=self.TIMEOUT)
-
-        # Remember last queried values
-        self._last_query_time = 0
-        self._last_values = (None, None)
-
-        super().__init__(address, name)
     ...
+    def __init__(self, name, serial_port, temperature_offset=0, humidity_offset=0):
+        self._temperature_offset = temperature_offset
+        self._humidity_offset = humidity_offset
+        ...
 
-class SerialTHPort(PeripheralPort):
-    DEF_BAUD = 9600
-    ...
-    def __init__(self, serial_path, serial_baud=DEF_BAUD, peripheral_name=None):
-        super().__init__(address=serial_path, serial_baud=serial_baud, peripheral_name=peripheral_name)
+    def make_port_args(self):
+        return [
+            {'driver': Temperature, 'offset': self._temperature_offset},
+            {'driver': Humidity, 'offset': self._humidity_offset}
+        ]
     ...
 ```
 
-Now make the corresponding changes in the configuration:
+Note that, in `make_port_args`, we now return a dictionaries instead of a simple port classes. We do this to be able to supply arguments to the port class. We'll have to define the offset argument to the port class constructor as well:
+
+##### `serialth.py:`
+``` python
+...
+class SerialTHPort(PeripheralPort):
+    ...
+    def __init__(self, offset, peripheral):
+        self._offset = offset
+        super.__init__(peripheral)
+    
+    async def read_value(self):
+        values = self.get_peripheral().get_values()
+        value = values[self.VALUE_INDEX]
+        if value is None:
+            return
+
+        return value + self._offset
+...
+```
+
+We could use `*args, **kwargs` expressions to gather and pass all arguments to super constructor; however, it is important to realize that the `peripheral` instance is given as argument to the `PeripheralPort` class.
+
+Now make the corresponding changes in the configuration. We'll only supply an offset for the temperature:
 
 ##### `qtoggleserver.conf:`
-``` javascript
+``` ini
 ...
-ports = [
+peripherals = [
+    ...
     {
-        driver = "serialth.Temperature"
-        serial_path = "/dev/ttyUSB0"
-        serial_baud = 9600
+        driver = "serialth.SerialTH"
+        name = "my_sensor"
+        temperature_offset = 2.5
+        serial_port = "/dev/ttyUSB0"
     }
-    {
-        driver = "serialth.Humidity"
-        serial_path = "/dev/ttyUSB0"
-    }
+    ...
 ]
 ...
 ```
-
-We prefer that serial parameters are clear to the user, so we name them `serial_path` and `serial_baud`. The former will effectively be passed for `address`, while the latter will be passed as an extra keyword argument from the port constructor to the peripheral constructor, which now expects it.
-
-Default values were provided for both `serial_baud` and `peripheral_name`. Reasons are different, though: `peripheral_name` is simply optional by design (in fact we haven't used it at all so far), while `serial_baud` simply isn't necessary for subsequent ports of the same peripheral - it won't be used since the peripheral instance has already been created with first port. And of course, `serial_baud` may also be optional by design, having an appropriate default value.
 
 ### Custom Port IDs
 
-The port ids so far are `temperature` and `humidity`. If we work with more than one peripheral of this kind, ids are going to clash; we need to make use of the `peripheral_name` argument:
-
-##### `qtoggleserver.conf:`
-``` javascript
-...
-ports = [
-    {
-        driver = "serialth.Temperature"
-        peripheral_name = "kitchen_thermometer"
-        serial_path = "/dev/ttyUSB0"
-        serial_baud = 9600
-    }
-    {
-        driver = "serialth.Humidity"
-        serial_path = "/dev/ttyUSB0"
-    }
-]
-...
-```
-
-By specifying the `peripheral_name`, our its have now become `kitchen_thermostat.temperature` and `kitchen_thermostat.humidity`. Similarly to `serial_baud`, there's no point in repeating `peripheral_name` for each port of our peripheral, as long as they share the same `serial_path` (i.e. `address`).
-
-But what if we want to use the `serial_path` to build our ids instead of `peripheral_name`? We can override the `make_id` method:
+By setting the peripheral's `name` to `"my_sensor:"`, our its are `my_sensor.temperature` and `my_sensor.humidity`. But what if we want to use the `serial_path` to build our ids instead of the peripheral `name`? We can override the `make_id` method:
 
 ##### `serialth.py:`
 ``` python
 import re
 ...
+class SerialTH(Peripheral):
+    ...
+    def get_serial_port(self):
+        self._serial_port
+    ...
 
 class SerialTHPort(PeripheralPort):
     ...
     def make_id(self):
-        address = self.get_peripheral().get_address()
-        prefix = re.sub(r'[^a-z0-9]', '', address)
+        prefix = re.sub(r'[^a-z0-9]', '', self.get_peripheral().get_serial_port())
         return f'{prefix}.{self.ID}'
     ...
 ```
 
-We use peripheral's `get_address` method to obtain given address, which we know is the `serial_path`. The resulted id will look something like `devttyusb0.temperature`.
+We add a peripheral `get_serial_port` method to obtain the serial port. The resulted id will look something like `devttyusb0.temperature`.
 
-### Enabling Add Disabling
+### Enabling And Disabling
 
 Peripherals have an internal *enabled* state, indicating if they are currently in use by ports or not. The *enabled* state of a peripheral is automatically managed by its ports: it's enabled if at least one of its ports is enabled.
 
@@ -320,28 +315,27 @@ This however doesn't help too much: the serial port will still be kept open whil
 ``` python
 class SerialTH(Peripheral):
     ...
-    def __init__(self, address, name, serial_baud):
+    def __init__(self, name, serial_port):
         # Serial port will be opened on demand
         self._serial = None
-        self._serial_baud = serial_baud
+        self._serial_port = serial_port
 
         # Remember last queried values
         self._last_query_time = 0
         self._last_values = (None, None)
 
-        super().__init__(address, name)
+        super().__init__(name)
     ...
+    
     async def handle_enable(self):
         # Open serial port
-        self._serial = serial.Serial(self.get_address(), self._serial_baud, timeout=self.TIMEOUT)
+        self._serial = serial.Serial(self._serial_port, self.BAUD_RATE, timeout=self.TIMEOUT)
     
     async def handle_disable(self):
         # Close serial port
         self._serial.close()
         self._serial = None
 ```
-
-Note that we have to set `serial_baud` as an attribute so that we can access it later, in `handle_enable` method. Alternatively, we could build the `address` in such a way that we have all details we need to connect to the serial port; for example, we could build our address as e.g. `/dev/ttyUSB0:9600` and split it to obtain our connection details.
 
 ### Online And Offline
 
@@ -489,7 +483,7 @@ But we can do better. We have (at least) the following options:
 
 While the correct approach in this particular case would be either (1) or (2), we're going to use number (3). Why? Because it is more general (we might encounter cases where code simply cannot be non-blocking).
 
-The `Peripheral` class comes with a handy mechanism of running blocking code in a separate, dedicated thread. Everything is taken care of, including starting, feeding, collecting results and stopping the thread. All you have to do is call `run_threaded` with your blocking function and its arguments.
+The `Peripheral` class comes with a handy mechanism for running blocking code in a separate, dedicated thread. Everything is taken care of, including starting, feeding, collecting results and stopping the thread. All you have to do is call `run_threaded` with your blocking function and its arguments.
 
 ##### `serialth.py:`
 ``` python
@@ -508,7 +502,11 @@ class SerialTHPort(PeripheralPort):
     ...
     async def read_value(self):
         values = await self.get_peripheral().get_values()
-        return values[self.VALUE_INDEX]
+        value = values[self.VALUE_INDEX]
+        if value is None:
+            return
+
+        return value + self._offset
     ...
 ```
 
@@ -516,16 +514,19 @@ Note that our `get_values` method is now async.
 
 ### Full Example
 
-All ideas expressed above are put together into a full example, below:
+All ideas expressed above are put together into a full example, below. It also features _type annotations_, which were intentionally omitted in above code snippets:
 
 ##### `serialth.py:`
 ``` python
+
 import logging
 import re
 import serial
 import time
 
-from qtoggleserver.lib.peripheral import Peripheral, PeripheralPort
+from typing import Any, cast, List, Dict, Optional, Tuple
+
+from qtoggleserver.peripherals import Peripheral, PeripheralPort
 
 
 logger = logging.getLogger(__name__)
@@ -544,23 +545,36 @@ class UnexpectedResponse(SerialTHException):
 
 
 class SerialTH(Peripheral):
+    BAUD_RATE = 9600
     TIMEOUT = 0.1       # In seconds
     QUERY_INTERVAL = 5  # In seconds
 
     logger = logger
 
-    def __init__(self, address, name, serial_baud):
+    def __init__(self, name: str, serial_port: str, temperature_offset: float = 0, humidity_offset: float = 0) -> None:
+        self._temperature_offset: float = temperature_offset
+        self._humidity_offset: float = humidity_offset
+
         # Serial port will be opened on demand
-        self._serial = None
-        self._serial_baud = serial_baud
+        self._serial: Optional[serial.Serial] = None
+        self._serial_port: str = serial_port
 
         # Remember last queried values
-        self._last_query_time = 0
-        self._last_values = (None, None)
+        self._last_query_time: float = 0
+        self._last_values: Tuple[Optional[float], Optional[int]] = (None, None)
 
-        super().__init__(address, name)
+        super().__init__(name)
 
-    def query(self):
+    def get_serial_port(self) -> str:
+        return self._serial_port
+
+    def make_port_args(self) -> List[Dict[str, Any]]:
+        return [
+            {'driver': Temperature, 'offset': self._temperature_offset},
+            {'driver': Humidity, 'offset': self._humidity_offset}
+        ]
+
+    def query(self) -> Tuple[float, int]:
         self.debug('requesting values')
 
         # Send the request
@@ -581,7 +595,7 @@ class SerialTH(Peripheral):
         self.debug('got values: %s', data.decode())
         return float(parts[0]), int(parts[1])
 
-    async def get_values(self):
+    async def get_values(self) -> Tuple[Optional[float], Optional[int]]:
         now = time.time()
         if now - self._last_query_time > self.QUERY_INTERVAL:
             self._last_values = await self.run_threaded(self.query)
@@ -589,16 +603,16 @@ class SerialTH(Peripheral):
 
         return self._last_values
 
-    async def handle_enable(self):
+    async def handle_enable(self) -> None:
         # Open serial port
-        self._serial = serial.Serial(self.get_address(), self._serial_baud, timeout=self.TIMEOUT)
+        self._serial = serial.Serial(self._serial_port, self.BAUD_RATE, timeout=self.TIMEOUT)
 
-    async def handle_disable(self):
+    async def handle_disable(self) -> None:
         # Close serial port
         self._serial.close()
         self._serial = None
 
-    async def handle_cleanup(self):
+    async def handle_cleanup(self) -> None:
         await super().handle_cleanup()
         if self._serial:
             self._serial.close()
@@ -606,24 +620,27 @@ class SerialTH(Peripheral):
 
 
 class SerialTHPort(PeripheralPort):
-    DEF_BAUD = 9600
-    PERIPHERAL_CLASS = SerialTH
-
     TYPE = 'number'
     WRITABLE = False
 
     VALUE_INDEX = None
 
-    def __init__(self, serial_path, serial_baud=DEF_BAUD, peripheral_name=None):
-        super().__init__(address=serial_path, serial_baud=serial_baud, peripheral_name=peripheral_name)
+    def __init__(self, offset: float, peripheral: SerialTH) -> None:
+        self._offset: float = offset
+        super().__init__(peripheral)
 
-    async def read_value(self):
-        values = await self.get_peripheral().get_values()
-        return values[self.VALUE_INDEX]
+    async def read_value(self) -> Optional[float]:
+        serial_th = cast(SerialTH, self.get_peripheral())
+        values = await serial_th.get_values()
+        value = values[self.VALUE_INDEX]
+        if value is None:
+            return
 
-    def make_id(self):
-        address = self.get_peripheral().get_address()
-        prefix = re.sub(r'[^a-z0-9]', '', address)
+        return value + self._offset
+
+    def make_id(self) -> str:
+        serial_th = cast(SerialTH, self.get_peripheral())
+        prefix = re.sub(r'[^a-z0-9]', '', serial_th.get_serial_port())
         return f'{prefix}.{self.ID}'
 
 
@@ -644,19 +661,88 @@ qToggleServer provides libraries for the most common peripheral connections. Mor
 
 ### Polled Peripherals
 
-TODO
+Many peripherals need to be _polled_ at regular intervals in order to obtain values. qToggleServer offers a [`polled`](https://github.com/qtoggle/qtoggleserver/blob/dev/qtoggleserver/lib/polled.py) module that helps writing polled peripherals. Here's a code snippet examplifying the idea:
+
+##### `mypolledperipheral.py:`
+``` python
+
+from qtoggleserver.lib import polled
+
+
+class MyPolledPeripheralError(Exception):
+    pass
+
+class MyPolledPeripheral(polled.PolledPeripheral):
+    TIMEOUT = 5
+    ...
+    def __init__(self, name):
+        self._data = None
+        super().__init__(name)
+        
+    def read(self):
+        return self._data
+    
+    async def poll(self):
+        # Potentially async code that reads data and stores it in self._data
+        ...
+    
+```
+
+Reading from peripherals is often a blocking routine and thus we might not be able to use async code. We can use the `run_threaded` method to run blocking code inside a thread and handle it asynchronously in `poll`:
+
+##### `mypolledperipheral.py:`
+``` python
+...
+class MyPolledPeripheral(polled.PolledPeripheral):
+    ...
+    def read_sync(self):
+        # Code that blocks while reading
+        ...
+        # Returns read value
+
+    async def poll(self):
+        try:
+            future = self.run_threaded(self.read_sync)
+            self._data = await asyncio.wait_for(future, timeout=self.TIMEOUT)
+
+        except asyncio.TimeoutError as e:
+            raise MyPolledPeripheralError('Timeout waiting for data from peripheral') from e
+    ...
+
+```
+
+All ports that will be advertised by your `make_port_args` method must inherit from `PolledPort`:
+
+##### `mypolledperipheral.py:`
+``` python
+...
+class MyPolledPort(polled.PolledPort):
+    # Set these to None to disable read interval attribute
+    READ_INTERVAL_MIN = 0
+    READ_INTERVAL_MAX = 86400
+    READ_INTERVAL_STEP = 1
+    READ_INTERVAL_MULTIPLIER = 1    # Set to 60 for minutes and 3600 for hours
+    READ_INTERVAL_UNIT = None       # Will be automatically set to 'seconds', 'minutes' or 'hours'
+...
+```
+
+Polled ports get an additional attribute called `read_interval` that controls how often to read data from peripheral. When dealing with multiple ports on a peripheral, the polling rate will be adjusted in such a way that the read interval of each port is satisfied. 
 
 ### OneWire
 
-TODO
+If you want to add a 1-wire peripheral support to qToggleServer, you can use the [`onewire`](https://github.com/qtoggle/qtoggleserver/blob/dev/qtoggleserver/lib/onewire.py) module. It is a particularized polled peripheral that uses the Linux 1-wire bus (`/sys/bus/w1/devices`) to access connected devices.
+
+A concrete implementation example is the [qtoggleserver-dallastemp](https://github.com/qtoggle/qtoggleserver-dallastemp) add-on.
 
 ### Bluetooth Low Energy
 
-TODO
+The [`ble`](https://github.com/qtoggle/qtoggleserver/blob/dev/qtoggleserver/lib/ble.py) module simplifies the development of drivers for Bluetooth Low Energy GATT-enabled peripherals.
+
+See [qtoggleserver-eq3bt](https://github.com/qtoggle/qtoggleserver-eq3bt) add-on for an implementation example.
 
 
 ## Further Reading
 
-TODO: source code of existing peripheral drivers
+The best way to familiarize with peripheral drivers code is to get through the source code of the various available [add-ons](https://github.com/qtoggle/qtoggleserver/wiki/Add-ons).
 
 You may wish to prepare a [package](Packaging-Add-ons) of your peripheral driver, offering it as an add-on.
