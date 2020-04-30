@@ -29,6 +29,8 @@ qToggleServer is normally started (indirectly, usually) with the following:
 
 The `qtoggleserver.conf` file represents the main configuration of qToggleServer, although many other options are managed via the web app.
 
+If running [qToggleOS](https://github.com/qtoggle/qtoggleos), see the [Configuration](https://github.com/qtoggle/qtoggleos/wiki/Configuration) page to locate the `qtoggleserver.conf` file.
+
 
 ## Example
 

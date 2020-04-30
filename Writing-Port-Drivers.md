@@ -37,7 +37,7 @@ class SimplePort(ports.Port):
 Assuming that you placed your `simpleport.py` somewhere in the Python path, add the port in your `qtoggleserver.conf` file:
 
 ##### `qtoggleserver.conf:`
-``` javascript
+``` ini
 ...
 ports = [
     {
@@ -66,7 +66,7 @@ Now let's add some parameters that will be passed to the port upon initializatio
 ```
 
 ##### `qtoggleserver.conf:`
-``` javascript
+``` ini
 ...
 ports = [
     {

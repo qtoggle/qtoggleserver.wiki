@@ -9,13 +9,17 @@
 
 Template notifications event handlers are based on [Jinja2](https://jinja.palletsprojects.com/) template rendering engine. They allow sending notification messages having titles and/or bodies built as templates rendered with Jinja2.
 
+Template notifications are used by [[add-ons]] to build notification messages. Please refer to the documentation of respective add-ons to actually make use of template notifications - **you cannot use template notifications directly**. This page offsers details on configuring the templates part of add-ons that make use of template notifications.
+
+You may also want to check out [[filter event handlers]] to see how to apply filters to your notifications.
+
 
 ## Usage
 
-If you want to override the default template for messages, specify the `template` parameter:
+If you want to override the default template for all messages, specify the `template` parameter:
 
 ##### `qtoggleserver.conf:`
-``` javascript
+``` ini
 ...
 event_handlers = [
     ...
@@ -32,10 +36,10 @@ event_handlers = [
 ...
 ```
 
-If you want to override default templates for individual event types, specify the `templates` parameter:
+If you want to override default templates for individual event types (e.g. for `value-change`), specify the `templates` parameter:
 
 ##### `qtoggleserver.conf:`
-``` javascript
+``` ini
 ...
 event_handlers = [
     ...
