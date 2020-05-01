@@ -81,7 +81,7 @@ ports = [
 
 ## Making Port Read-only
 
-Suppose now that we want to make our port *read-only*. This basically resumes to setting the common port attribute `writable` to `false`. This can be done by simply hardcoding the value to a class attribute having the corresponding uppercase name:
+Suppose now that we want to make our port *read-only*. This basically boils down to setting the common port attribute `writable` to `false`. This can be done by simply hardcoding the value to a class attribute having the corresponding uppercase name:
 
 ##### `simpleport.py:`
 ``` python
