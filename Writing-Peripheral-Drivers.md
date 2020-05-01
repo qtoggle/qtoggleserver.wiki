@@ -123,6 +123,8 @@ class SerialTH(Peripheral):
     ...
 ```
 
+Please note that a Port can be associated to *one* peripheral only!
+
 Now let's actually use our new driver. Add the peripheral driver in your `qtoggleserver.conf` file (assuming `serialth.py` is somewhere in qToggleServer's Python path):
 
 ##### `qtoggleserver.conf:`
