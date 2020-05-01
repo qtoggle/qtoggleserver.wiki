@@ -27,7 +27,7 @@
 
 The [qToggle API](https://github.com/qtoggle/docs/wiki/API-Specifications) allows a device to expose *ports*. These ports are usually ways to communicate with peripherals physically or logically attached to the device.
 
-While a GPIO pin may be represented by a single boolean port, a Bluetooth thermostat or a 1-wire temperature & humidity sensor may require multiple ports to represent their state. These multiple ports must be managed together since they share way they communicate with the peripheral.
+While a GPIO pin may be represented by a single boolean port, a Bluetooth thermostat or a 1-wire temperature & humidity sensor may require multiple ports to represent their state. These multiple ports must be managed together since they share the way they communicate with the peripheral.
 
 To make it easier to manage multiple ports corresponding to the same peripheral, qToggleServer offers the [`peripherals`](https://github.com/qtoggle/qtoggleserver/blob/master/qtoggleserver/peripherals) package.
 
@@ -86,7 +86,7 @@ class SerialTH(Peripheral):
         return self._last_values
 ```
 
-Each peripheral has a `name`. Names are normally given by the user of your driver (e.g. `kitchen_thermometer`) and will be used later, when building associated port ids. We also need to pass the `serial_port` as parameter, to allow the user to specify their serial port, instead of hardcoding it.
+Each peripheral has a `name`. Names are normally given by the user of your driver (e.g. `kitchen_thermometer`) and will be used later, when building associated port ids. We also need to pass the `serial_port` as a parameter, to allow the user to specify their serial port, instead of hardcoding it.
 
 We define a `query` method that offers a very simple implementation of the above text protocol. It returns a tuple with (temperature, humidity) pair. The `get_values` method ensures values are queried every 5 seconds.
 
@@ -109,7 +109,7 @@ class Temperature(PeripheralPort):
         return [0]
 ```
 
-Peripheral ports must inherit from `PeripheralPort`. Peripheral ports have a `get_peripheral()` that will return their associated peripheral instance. But how do we associate the port to the peripheral? We have to define the `make_port_args` method inside the our peripheral class. It will return a list of port classes to be associated to the peripheral:
+Peripheral ports must inherit from `PeripheralPort`. Peripheral ports have a `get_peripheral()` that will return their associated peripheral instance. But how do we associate the port to the peripheral? We have to define the `make_port_args` method inside our peripheral class. It will return a list of port classes to be associated to the peripheral:
 
 ##### `serialth.py:`
 ``` python
@@ -264,7 +264,7 @@ peripherals = [
 
 ### Custom Port IDs
 
-By setting the peripheral's `name` to `"my_sensor:"`, our its are `my_sensor.temperature` and `my_sensor.humidity`. But what if we want to use the `serial_path` to build our ids instead of the peripheral `name`? We can override the `make_id` method:
+By setting the peripheral's `name` to `"my_sensor:"`, our ids are `my_sensor.temperature` and `my_sensor.humidity`. But what if we want to use the `serial_path` to build our ids instead of the peripheral `name`? We can override the `make_id` method:
 
 ##### `serialth.py:`
 ``` python
@@ -339,7 +339,7 @@ class SerialTH(Peripheral):
 
 ### Online And Offline
 
-We would like now to let the user know when the peripheral is disconnected. We have the `online` standard attribute of a port that is designed to provide this information.
+We would now like to let the user know when the peripheral is disconnected. We have the `online` standard attribute of a port that is designed to provide this information.
 
 As soon as we detect that our peripheral is online, we simply call its `set_online(True)`; similarly, as soon as we detect it going offline, we call `set_online(False)`. In our example, being offline means that our peripheral does not respond to requests:
 
@@ -473,7 +473,7 @@ class SerialTH(Peripheral):
 
 ### Blocking Code
 
-So far we've got a peripheral that is queried each 5 seconds, at most, and is expected to respond in the following 100 ms. *Not great, not terrible*. Why? well, the code is actually usable as is, but what if we have to deal with 10 sensors at the same time? Out of 5 seconds, our server would be blocked for 1 second; having our server blocked for 20% of its running time is far from great.
+So far we've got a peripheral that is queried each 5 seconds, at most, and is expected to respond in the following 100 ms. *Not great, not terrible*. Why? Well, the code is actually usable as is, but what if we have to deal with 10 sensors at the same time? Out of 5 seconds, our server would be blocked for 1 second; having our server blocked for 20% of its running time is far from great.
 
 But we can do better. We have (at least) the following options:
 
@@ -481,7 +481,7 @@ But we can do better. We have (at least) the following options:
  2. Use `pyserial-asyncio` instead of `pyserial`.
  3. Use threading to do blocking I/O.
 
-While the correct approach in this particular case would be either (1) or (2), we're going to use number (3). Why? Because it is more general (we might encounter cases where code simply cannot be non-blocking).
+While the simplest approach in this particular case would be either (1) or (2), we're going to use number (3). Why? Because it is more general (we might encounter cases where code simply cannot be non-blocking).
 
 The `Peripheral` class comes with a handy mechanism for running blocking code in a separate, dedicated thread. Everything is taken care of, including starting, feeding, collecting results and stopping the thread. All you have to do is call `run_threaded` with your blocking function and its arguments.
 
@@ -514,7 +514,7 @@ Note that our `get_values` method is now async.
 
 ### Full Example
 
-All ideas expressed above are put together into a full example, below. It also features _type annotations_, which were intentionally omitted in above code snippets:
+All ideas expressed above are put together into a full example, below. It also features _type annotations_, which were intentionally omitted in the code snippets above:
 
 ##### `serialth.py:`
 ``` python
