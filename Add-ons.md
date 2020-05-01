@@ -49,7 +49,7 @@ Allows sending values from qToggleServer to [ThingSpeak](https://thingspeak.com/
 Installing add-ons is just like installing any other Python package, using `pip`.
 
 A few remarks:
- * If you installed qToggleServer system-wide, as `root`, you'll have to run following commands using `sudo`.
+ * If you installed qToggleServer system-wide, as `root`, you'll have to run the following commands using `sudo`.
  * If you installed qToggleServer in a virtual environment, you'll have to activate it first.
  * The `pip` command may default to Python 2.x on your system; in that case, you'll need to use `pip3`.
 
