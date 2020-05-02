@@ -102,7 +102,6 @@ What if we want to allow the user to control the writable flag of our port? We c
 ...
 class SimplePort(ports.Port):
     TYPE = ports.TYPE_BOOLEAN
-    WRITABLE = False
 
     ADDITIONAL_ATTRDEFS = {
         'allow_writing': {
