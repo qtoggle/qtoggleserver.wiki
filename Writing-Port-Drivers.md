@@ -12,7 +12,7 @@
 
 ## A Very Simple Port
 
-Drivers are Python classes that inherit `qtoggleserver.core.ports.Port`. A very simple driver can be written as follows:
+Port drivers are Python classes that inherit `qtoggleserver.core.ports.Port`. A very simple driver can be written as follows:
 
 ##### `simpleport.py:`
 ``` python
@@ -47,7 +47,7 @@ ports = [
 ...
 ```
 
-To get you started with the port driver development, you can start qToggleServer with a custom Python path set to your working directory:
+To get you started with port driver development, you can run qToggleServer with a custom Python path set to your working directory:
 
     $ PYTHONPATH=/path/to/your/simpleport/dir qtoggleserver -c /path/to/qtoggleserver.conf 
 
