@@ -111,6 +111,8 @@ Depending on the event type, other variables are available via the template cont
  * `added_attrs` - a dictionary with newly added attributes
  * `removed_attrs` - a dictionary with removed attributes
 
+#### Context For `full-update` Events
+
 #### Context For `slave-device-update` Events
 
  * `slave` - the slave object that has been updated
