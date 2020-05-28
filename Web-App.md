@@ -38,7 +38,7 @@ Upon first visit, you should be prompted to install the app. Being a PWA, you'll
 
 When prompted for login for the first time, use `admin` with empty password.
 
-:warning: It is **highly recommended** that you set proper passwords int the [Settings](#settings) page of the app.
+:warning: It is **highly recommended** that you set proper passwords in the [Settings](#settings) page of the app.
 
 ### Dashboard
 

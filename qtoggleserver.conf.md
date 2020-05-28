@@ -383,6 +383,128 @@ Sets the maximum number of API call retries to slave devices before the API call
 
 Defaults to `5`.
 
+#### `slaves.discover`
+
+Configures the slave device discovery mechanism.
+
+#### `slaves.discover.enabled`
+
+Enables or disables the slave device discovery mechanism. Don't enable it unless you're running qToggleServer as root and have all the required utilities (`hostapd`, `dnsmasq`) installed.
+
+Defaults to `false`.
+
+#### `slaves.discover.default_scan_timeout`
+
+Sets the default duration of a device scanning session. The frontend will normally override it.
+
+Defaults to `10`.
+
+#### `slaves.discover.request_timeout`
+
+Sets the timeout when querying potential slave devices via API requests.
+
+Defaults to `5`.
+
+#### `slaves.discover.dhcp_timeout`
+
+Sets the timeout when waiting for a DHCP reply for the local network's DHCP server.
+
+Defaults to `10`.
+
+#### `slaves.discover.dhcp_interface`
+
+Configures the interface for DHCP requests. By default, the interface corresponding to default route (gateway) is used.
+
+Defaults to `null`.
+
+#### `slaves.discover.ap`
+
+Configures the access point used to discover slave devices.
+
+#### `slaves.discover.ap.interface`
+
+Sets the network interface to use for AP.
+
+Defaults to `wlan0`.
+
+#### `slaves.discover.ap.ssid`
+
+Sets the AP's SSID. Don't change this unless you're customizing your slave devices as well.
+
+Defaults to `qToggleSetup`.
+
+#### `slaves.discover.ap.psk`
+
+Sets the AP's PSK. Don't change this unless you're customizing your slave devices as well.
+
+Defaults to `null`.
+
+#### `slaves.discover.ap.target_ssid`
+
+Sets the SSID of the network that will be used to configure discovered devices. By default, the Wi-Fi network parameters of the hub itself will be used.
+
+Defaults to `null`.
+
+#### `slaves.discover.ap.target_psk`
+
+Sets the PSK of the network that will be used to configure discovered devices. By default, the Wi-Fi network parameters of the hub itself will be used.
+
+Defaults to `null`.
+
+#### `slaves.discover.ap.own_ip`
+
+Configures the IP of the hub used for the temporary discovery network. You normally don't need to change this.
+
+Defaults to `"192.168.43.1"`.
+
+#### `slaves.discover.ap.mask_len`
+
+Configures the network mask length used for the temporary discovery network. You normally don't need to change this.
+
+Defaults to `24`.
+
+#### `slaves.discover.ap.start_ip`
+
+Configures the start IP of the DHCP range used for the temporary discovery network. You normally don't need to change this.
+
+Defaults to `"192.168.43.250"`.
+
+#### `slaves.discover.ap.stop_ip`
+
+Configures the stop IP of the DHCP range used for the temporary discovery network. You normally don't need to change this.
+
+Defaults to `"192.168.43.250"`.
+
+#### `slaves.discover.ap.hostapd_binary`
+
+Sets the full path to the `hostapd` binary. By default, it is automatically detected from `PATH`.
+
+Defaults to `null`.
+
+#### `slaves.discover.ap.dnsmasq_binary`
+
+Sets the full path to the `dnsmasq` binary. By default, it is automatically detected from `PATH`.
+
+Defaults to `null`.
+
+#### `slaves.discover.ap.hostapd_log`
+
+Sets the location of the `hostapd` log file.
+
+Defaults to `"/tmp/hostapd.log"`.
+
+#### `slaves.discover.ap.dnsmasq_log`
+
+Sets the location of the `dnsmasq` log file.
+
+Defaults to `"/tmp/dnsmasq.log"`.
+
+#### `slaves.discover.ap.finish_timeout`
+
+Determines for how long the discovery AP will be kept up, in seconds.
+
+Defaults to `300`.
+
 #### `webhooks`
 
 Groups options that control the [webhooks](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#webhooks) functionality.
