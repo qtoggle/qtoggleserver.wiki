@@ -74,7 +74,7 @@ Groups options that control the functionality of qToggleServer's core, mostly de
 
 #### `core.device_name.get_cmd`
 
-Sets a command to be run to obtain the current device name. The command is expected to write the device name name to standard output, in the following format:
+Sets a command to be run to obtain the current device name. The command is expected to write the device name to standard output, in the following format:
 
     QS_NAME=<name>
 
@@ -387,12 +387,6 @@ Defaults to `5`.
 
 Configures the slave device discovery mechanism.
 
-#### `slaves.discover.enabled`
-
-Enables or disables the slave device discovery mechanism. Don't enable it unless you're running qToggleServer as root and have all the required utilities (`hostapd`, `dnsmasq`) installed.
-
-Defaults to `false`.
-
 #### `slaves.discover.default_scan_timeout`
 
 Sets the default duration of a device scanning session. The frontend will normally override it.
@@ -423,9 +417,17 @@ Configures the access point used to discover slave devices.
 
 #### `slaves.discover.ap.interface`
 
-Sets the network interface to use for AP.
+Sets the network interface to use for AP. AP discover mechanism is disabled When set to `null`.
 
-Defaults to `wlan0`.
+Defaults to `null`.
+
+#### `slaves.discover.ap.interface_cmd`
+
+Sets a command to be run to obtain the AP interface. This option will be used only if `slaves.discover.ap.interface` is `null`. The command is expected to write the AP interface name to standard output, in the following format:
+
+    QS_INTERFACE=<name>
+
+Defaults to `null`.
 
 #### `slaves.discover.ap.ssid`
 
@@ -436,18 +438,6 @@ Defaults to `qToggleSetup`.
 #### `slaves.discover.ap.psk`
 
 Sets the AP's PSK. Don't change this unless you're customizing your slave devices as well.
-
-Defaults to `null`.
-
-#### `slaves.discover.ap.target_ssid`
-
-Sets the SSID of the network that will be used to configure discovered devices. By default, the Wi-Fi network parameters of the hub itself will be used.
-
-Defaults to `null`.
-
-#### `slaves.discover.ap.target_psk`
-
-Sets the PSK of the network that will be used to configure discovered devices. By default, the Wi-Fi network parameters of the hub itself will be used.
 
 Defaults to `null`.
 
