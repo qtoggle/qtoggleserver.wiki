@@ -387,12 +387,6 @@ Defaults to `5`.
 
 Configures the slave device discovery mechanism.
 
-#### `slaves.discover.default_scan_timeout`
-
-Sets the default duration of a device scanning session. The frontend will normally override it.
-
-Defaults to `10`.
-
 #### `slaves.discover.request_timeout`
 
 Sets the timeout when querying potential slave devices via API requests.
