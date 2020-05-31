@@ -465,9 +465,9 @@ Sets the full path to the `hostapd` binary. By default, it is automatically dete
 
 Defaults to `null`.
 
-#### `slaves.discover.ap.dnsmasq_binary`
+#### `slaves.discover.ap.hostapd_cli_binary`
 
-Sets the full path to the `dnsmasq` binary. By default, it is automatically detected from `PATH`.
+Sets the full path to the `hostapd_cli` binary. By default, it is automatically detected from `PATH`.
 
 Defaults to `null`.
 
@@ -476,6 +476,12 @@ Defaults to `null`.
 Sets the location of the `hostapd` log file.
 
 Defaults to `"/tmp/hostapd.log"`.
+
+#### `slaves.discover.ap.dnsmasq_binary`
+
+Sets the full path to the `dnsmasq` binary. By default, it is automatically detected from `PATH`.
+
+Defaults to `null`.
 
 #### `slaves.discover.ap.dnsmasq_log`
 
