@@ -343,6 +343,14 @@ Enables frontend debug mode. You shouldn't enable this unless you're doing front
 
 Defaults to `false`.
 
+#### `frontend.static_url`
+
+Indicates the URL (prefix) where the static files are found. By default, value is automatically set internally to a path relative to the frontend URL.
+
+Change this setting if you serve the entire frontend at a separate URL (such as a CDN server).
+
+Defaults to `null`.
+
 #### `slaves`
 
 Groups options that control the [master/slave](https://github.com/qtoggle/docs/wiki/Master-Slave-Operation-1.0) operating mode.
