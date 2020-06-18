@@ -377,7 +377,7 @@ Defaults to `60`.
 
 Sets the timeout, in seconds, to use when [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#listening) for slave device notifications. Lower values offer a better offline detection time but increase the unnecessary traffic, especially when dealing with many slave devices.
 
-Defaults to `60`.
+Defaults to `10`.
 
 #### `slaves.retry_interval`
 
