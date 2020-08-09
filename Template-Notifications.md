@@ -129,5 +129,5 @@ Depending on the event type, other variables are available via the template cont
 
 #### Context For `slave-device-remove` Events
 
- * `port` - the slave object that has been removed
+ * `slave` - the slave object that has been removed
  * `attrs` - a dictionary with last known slave attributes
