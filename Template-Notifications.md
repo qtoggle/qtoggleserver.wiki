@@ -1,9 +1,10 @@
-* [About](#about)
-* [Usage](#usage)
-* [Template Context](#template-context)
+ 
+ * [About](#about)
+ * [Usage](#usage)
+ * [Template Context](#template-context)
+
 
 ---
-
 
 ## About
 
@@ -47,8 +48,8 @@ event_handlers = [
         ...
         templates = {
             value-change = {
-                title = "Value change event",
-                body = "Port {{port.get_display_name()}} is now {{new_value}}{{attrs['unit']}}"
+                title = "Value change event"
+                body = "Port {{port.get_display_name()}} is now {{port.get_display_value()}} (was {{port.get_display_value(old_value)}})"
             }
             ...
         }
