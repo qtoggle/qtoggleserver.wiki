@@ -110,6 +110,12 @@ Sets the maximum accepted difference between a client's time and own time, when 
 
 Defaults to `300`
 
+#### `core.backup_support`
+
+Enables or disables [backup & restore](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#backup--restore) support. You probably don't want to disable this option.
+
+Defaults to `true`.
+
 #### `core.listen_support`
 
 Enables or disables [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#listening) support. You probably don't want to disable this option.
@@ -316,6 +322,14 @@ Defaults to `0`.
 Sets the maximum possible temperature.
 
 Defaults to `100`. If `null`, disables maximum limit.
+
+#### `system.battery.get_cmd`
+
+Sets a command to be run to obtain the current battery state of charge. The command is expected to write the configuration to standard output, in the following format:
+
+    QS_LEVEL=<soc_percent>
+    
+Defaults to `null`, which disables reading temperature using a command.
 
 #### `system.fwupdate`
 
