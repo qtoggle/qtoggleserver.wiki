@@ -116,6 +116,18 @@ Enables or disables [backup & restore](https://github.com/qtoggle/docs/wiki/The-
 
 Defaults to `true`.
 
+#### `core.history_support`
+
+Enables or disables [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#history) support. Keep in mind that the persistence driver must also support history. Leave this enabled unless you want to explicitly disable history support.
+
+Defaults to `true`.
+
+#### `core.history_janitor_interval`
+
+Configures the interval, in seconds, at which the [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#history) janitor routine will run. The routine will clean up samples that are older than the [retention](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#history_retention) limit. Decrease the value of this setting if your system generates a large number of samples that need to be cleaned up when expired.
+
+Defaults to `600`.
+
 #### `core.listen_support`
 
 Enables or disables [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#listening) support. You probably don't want to disable this option.
@@ -201,6 +213,7 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.host` - the Redis server hostname, defaults to `127.0.0.1`
      * `persist.port` - the Redis server port, defaults to `6379`
      * `persist.db` - the Redis database number, defaults to `0`
+     * `persist.history_support` - enables [history support](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#history), defaults to `false` (use with care)
  
  * MongoDB (`qtoggleserver.drivers.persist.MongoDriver`)
 
