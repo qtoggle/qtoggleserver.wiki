@@ -2,6 +2,7 @@
  * [Installation](#installation)
      * [qtoggleserver.conf](#qtoggleserverconf)
      * [System Settings](#system-settings)
+     * 
  * [Configuration](#configuration)
  * [Next Steps](#next-steps)
 
@@ -29,7 +30,7 @@ After making sure that you can access and log into the [[web app|Web-App]], you 
 
 qToggleServer reads its basic configuration from [`qtoggleserver.conf`](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf). The location of the file depends on the installation method.
 
-One thing that you'll want to configure is the persistence driver. By default, qToggleServer uses a simple JSON file to save data. If your setup is fairly small, a JSON file should be good enough; just make sure though to specify your `persist.file_path`. If however you have bigger plans for your qToggleServer instance, you'll want to use Redis as persistence driver.
+One thing that you'll want to configure is the persistence driver. By default, qToggleServer uses a simple JSON file to save data. If your setup is fairly small, a JSON file should be good enough; just make sure though to specify your `persist.file_path`. If however you have bigger plans for your qToggleServer instance, you'll want to use a more appropriate [[persistence driver|Select-Persistence-Driver]].
 
 ### System Settings
 
@@ -55,5 +56,3 @@ By default, all passwords are empty. It is important to set up strong passwords 
 To make something useful out of your qToggleServer, you'll probably want to install some [[add-ons|Add-ons]].
 
 Or you can simply use this qToggleServer instance as a *hub* for other devices. In that case, you can check out some [supported devices](https://github.com/qtoggle/espqtoggle/wiki/Supported-Devices) based on the ESP8266-chip. You can also use Raspberry Pi boards running [qToggleOS](https://github.com/qtoggle/qtoggleos) as devices that control relays or actuators.
-
-Before considering your system ready for production, you may want to choose an appropriate [[persistence driver|Select-Persistence-Driver]], one that matches the way you plan to use your newly installed qToggleServer.
