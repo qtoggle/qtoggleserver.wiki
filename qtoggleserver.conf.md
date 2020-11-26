@@ -202,7 +202,7 @@ qToggleServer comes with the following drivers (although others may be provided 
  
     JSON driver accepts the following options:
     
-     * `persist.file_path` - the path to the JSON file, defaults to `qtoggleserver-persist.json`
+     * `persist.file_path` - the path to the JSON file, defaults to `qtoggleserver-data.json`
      * `persist.pretty_format` - whether to format the JSON or not, defaults to whatever `debug` is set to
      * `persist.use_backup` - whether to use a backup file, defaults to `true`
  
@@ -215,6 +215,13 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.db` - the Redis database number, defaults to `0`
      * `persist.history_support` - enables [history support](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#history), defaults to `false` (use with care)
  
+ * UnQLite (`qtoggleserver.drivers.persist.UnQLiteDriver`)
+
+    UnQLite driver accepts the following options:
+    
+     * `persist.file_path` - the path to the database file, defaults to `qtoggleserver-data.unqlite`
+     * `persist.commit_interval` - how often to commit to disk (in seconds), defaults to `1`
+
  * MongoDB (`qtoggleserver.drivers.persist.MongoDriver`)
 
     MongoDB driver accepts the following options:

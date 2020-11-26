@@ -10,6 +10,7 @@
  * [[Peripheral Drivers]]
  * [[Add-ons]]
  * [[Hub Setup]]
+ * [[Select Persistence Driver]]
 
 #### Usage
  * [[Web App]]
