@@ -215,13 +215,6 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.db` - the Redis database number, defaults to `0`
      * `persist.history_support` - enables [history support](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.0#history), defaults to `false` (use with care)
  
- * UnQLite (`qtoggleserver.drivers.persist.UnQLiteDriver`)
-
-    UnQLite driver accepts the following options:
-    
-     * `persist.file_path` - the path to the database file, defaults to `qtoggleserver-data.unqlite`
-     * `persist.commit_interval` - how often to commit to disk (in seconds), defaults to `1`
-
  * MongoDB (`qtoggleserver.drivers.persist.MongoDriver`)
 
     MongoDB driver accepts the following options:
@@ -229,6 +222,16 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.host` - the MongoDB server hostname (could also be used for connection URL), defaults to `127.0.0.1`
      * `persist.port` - the MongoDB server port, defaults to `27017`
      * `persist.db` - the MongoDB database name, defaults to `qtoggleserver`
+
+ * PostgreSQL (`qtoggleserver.drivers.persist.PostgreSQLDriver`)
+
+    PostgreSQL driver accepts the following options:
+    
+     * `persist.host` - the PostgreSQL server hostname (could also be used for connection URL), defaults to `127.0.0.1`
+     * `persist.port` - the PostgreSQL server port, defaults to `5432`
+     * `persist.db` - the PostgreSQL database name, defaults to `qtoggleserver`
+     * `persist.username` - the username used for authentication, unset by default
+     * `persist.password` - the password used for authentication, unset by default
 
 Defaults to `qtoggleserver.drivers.persist.JSONDriver`.
 

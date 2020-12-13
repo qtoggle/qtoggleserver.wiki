@@ -32,15 +32,6 @@ Use the Redis driver when:
 
 You'll need to set up a Redis server as well as installing the `redis` Python package (`pip install redis`).
 
-#### UnQLite
-
-The UnQLite driver is suitable for systems that:
- * work with possibly many slave devices and/or ports
- * should not depend on external DB servers
- * need to record history
- 
-This driver requires the `unqlite` Python package (`pip install unqlite`) and will use a single DB file. You may also want to check out the [UnQLite](https://unqlite.org/) official homepage.
-
 #### MongoDB
 
 The MongoDB driver is suitable for systems that:
@@ -49,6 +40,15 @@ The MongoDB driver is suitable for systems that:
  * need to record history
 
 You'll need to set up a MongoDB server as well as installing the `pymongo` Python package (`pip install pymongo`).
+
+#### PostgreSQL
+
+The PostgreSQL driver is suitable for systems that:
+ * work with possibly many slave devices and/or ports
+ * have the possibility to connect to a [PostgreSQL](https://www.postgresql.org/) server
+ * need to record history
+
+You'll need to set up a PostgreSQL server as well as installing the `psycopg2` Python package (`pip install psycopg2`).
 
 
 ## Change Procedure
