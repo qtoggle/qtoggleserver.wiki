@@ -140,9 +140,9 @@ Enables or disables [sequences](https://github.com/qtoggle/docs/wiki/The-qToggle
 
 Defaults to `true`.
 
-#### `core.ssl_support`
+#### `core.tls_support`
 
-Enables or disables [HTTPS (SSL/TLS)](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#https) support. You probably don't want to disable this option.
+Enables or disables [HTTPS (TLS)](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#https) support. You probably don't want to disable this option.
 
 Defaults to `true`.
 

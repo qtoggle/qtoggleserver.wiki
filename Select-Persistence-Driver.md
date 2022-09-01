@@ -48,7 +48,7 @@ The PostgreSQL driver is suitable for systems that:
  * have the possibility to connect to a [PostgreSQL](https://www.postgresql.org/) server
  * need to record history
 
-You'll need to set up a PostgreSQL server as well as installing the `psycopg2` Python package (`pip install psycopg2`).
+You'll need to set up a PostgreSQL server as well as installing the `asyncpg` Python package (`pip install asyncpg`).
 
 
 ## Change Procedure

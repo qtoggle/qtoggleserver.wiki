@@ -7,7 +7,7 @@
     * [Persistence Driver](#persistence-driver)
     * [Versions](#versions)
     * [Detached Mode](#detached-mode)
-* [Installing Add-ons](#installing-addons)
+* [Installing Add-ons](#installing-add-ons)
 * [Using `docker-compose`](#using-docker-compose)
     * [Simple Example](#simple-example)
     * [Running `docker-compose`](#running-docker-compose)
