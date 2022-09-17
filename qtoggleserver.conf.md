@@ -98,6 +98,12 @@ Indicates how often to poll the registered ports, reading their values and updat
 
 Defaults to `50`
 
+#### `core.persist_interval`
+
+Indicates how often to save changed port values to the database. It is specified as a number of milliseconds. You may want to decrease this number if your system is prone to power failures and you want to reduce port value losses.
+
+Defaults to `2000`
+
 #### `core.event_queue_size`
 
 Sets the maximum number of events that can be kept in a session queue. Increase this number if your setup generates a large bursts of events.
