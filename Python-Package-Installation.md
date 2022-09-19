@@ -7,7 +7,7 @@
 
 ## About
 
-qToggleServer is distributed as a regular Python package, published on [PyPI](https://pypi.org/project/qtoggleserver/). As long as your system runs a recent version of Python (at least 3.6), you can install it using `pip`.
+qToggleServer is distributed as a regular Python package, published on [PyPI](https://pypi.org/project/qtoggleserver/). As long as your system runs a recent version of Python (at least 3.9), you can install it using `pip`.
 
 
 ## Virtual Environment Installation
