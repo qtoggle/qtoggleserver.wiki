@@ -245,6 +245,12 @@ Defaults to `qtoggleserver.drivers.persist.JSONDriver`.
 
 Groups options that control the way qToggleServer interacts with the underlying OS.
 
+#### `system.setup_mode_cmd`
+
+Sets a command to be run to check whether the system is in *setup mode* or not. The command is expected to exit with code `0` if the system is in setup mode and a non-zero exit code otherwise.
+
+Defaults to `null`, which disables setup mode functionality.
+
 #### `system.date.set_cmd`
 
 Sets a command to be run when date is updated via API. The command is expected to update the system date. The date will be passed to the command via the `QS_DATE` environment variable. The date format is indicated by [`system.date.set_format`](#systemdateset_format).
