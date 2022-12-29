@@ -17,7 +17,7 @@ Add-ons are Python packages that can be installed along with qToggleServer to ex
 
 ## Official Add-ons
 
-You can browse the add-ons that are maintained by the qToggle Team [here](https://github.com/orgs/qtoggle/repositories?q=qtoggleserver-*&type=all&language=&sort=name).
+You can browse the add-ons that are maintained by the qToggle team [here](https://github.com/orgs/qtoggle/repositories?q=qtoggleserver-*&type=all&language=&sort=name).
 
 ## Installation
 
