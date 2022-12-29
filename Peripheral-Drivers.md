@@ -32,14 +32,14 @@ For example, [qtoggleserver-paradox](https://github.com/qtoggle/qtoggleserver-pa
 
 Peripheral drivers provided by qToggleServer are found in the `qtoggleserver/drivers/peripherals` package.
 
-External peripheral drivers may be provided by [add-ons](Addons), shipped via Python packages that usually go into your Python virtual environment or directly into your system's Python site packages path.
+External peripheral drivers may be provided by [add-ons](Add-ons), shipped via Python packages that usually go into your Python virtual environment or directly into your system's Python site packages path.
 
 User-provided drivers can be placed in any folder covered by the Python interpreter path. The `PYTHONPATH` environment variable can be adjusted to include custom paths.
 
 
 ## Installing And Using Peripheral Drivers
 
-Most peripheral drivers come in the form of an [add-on](Addons) and are installable using `pip`. Adding a port to qToggleServer is done by adding an entry in the [`peripherals`](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf#peripherals) section of the `qtoggleserver.conf` file. Follow the add-on documentation in order to install and add it to qToggleServer.
+Most peripheral drivers come in the form of an [add-on](Add-ons) and are installable using `pip`. Adding a port to qToggleServer is done by adding an entry in the [`peripherals`](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf#peripherals) section of the `qtoggleserver.conf` file. Follow the add-on documentation in order to install and add it to qToggleServer.
 
 
 ## Writing Peripheral Drivers
