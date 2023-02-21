@@ -106,7 +106,7 @@ filter = {
 ...
 ```
 
-To react on transitions from _any_ or to _any_ values, simply use `any`, e.g. `port_value_transition = [any, 10]`
+To react on transitions _from any_ or _to any_ values, simply use `any`, e.g. `port_value_transition = [any, 10]`
 
 ### Port Attributes
 
