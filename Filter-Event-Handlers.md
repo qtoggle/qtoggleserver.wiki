@@ -106,6 +106,8 @@ filter = {
 ...
 ```
 
+To react on transitions from _any_ or to _any_ values, use `null`.
+
 ### Port Attributes
 
 To process only port events that occur on a port having a certain attribute, use `port_<attribute> = <value>`. Following example will process only events on writable ports:
