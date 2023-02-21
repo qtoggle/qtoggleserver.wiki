@@ -106,7 +106,7 @@ filter = {
 ...
 ```
 
-To react on transitions from _any_ or to _any_ values, use `null`.
+To react on transitions from _any_ or to _any_ values, simply use `any`, e.g. `port_value_transition = [any, 10]`
 
 ### Port Attributes
 
@@ -143,6 +143,8 @@ filter = {
 ...
 ```
 
+To react on transitions _from any_ or _to any_ attribute values, simply use `any`, e.g. `port_enabled_transition = [any, true]`
+
 ### Device Attributes
 
 To process only device events that occur on a device having a certain attribute, use `device_<attribute> = <value>`. Following example will process only events on device when its battery is low:
@@ -178,6 +180,8 @@ filter = {
 ...
 ```
 
+To react on transitions _from any_ or _to any_ attribute values, simply use `any`, e.g. `device_low_battery_transition = [any, true]`
+
 ### Slave Device Attributes
 
 To process only slave device events that occur on a device having a certain attribute, use `slave_<attribute> = <value>`. Following example will process only events on online devices:
@@ -212,3 +216,5 @@ filter = {
 }
 ...
 ```
+
+To react on transitions _from any_ or _to any_ attribute values, simply use `any`, e.g. `slave_enabled_transition = [any, true]`
