@@ -318,6 +318,8 @@ Defaults to `null`, which disables IP configuration support.
 
 Sets a command to be run when IP configuration is updated via API. The command is expected to update the IP configuration, passed to the command via the `QS_ADDRESS`, `QS_NETMASK`, `QS_GATEWAY` and `QS_DNS` environment variables.
 
+If any of the variables is empty, a dynamic (DHCP) IP configuration is set.
+
 Defaults to `null`, which disables IP configuration support.
 
 #### `system.storage.path`
