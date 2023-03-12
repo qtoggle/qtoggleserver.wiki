@@ -295,6 +295,8 @@ Defaults to `null`, which disables Wi-Fi support.
 
 Sets a command to be run when Wi-Fi settings are updated via API. The command is expected to update the Wi-FI settings. The settings will be passed to the command via the `QS_SSID`, `QS_PSK` and `QS_BSSID` environment variables.
 
+If field `QS_SSID` is empty, Wi-Fi connection will be disabled.
+
 Defaults to `null`, which disables Wi-Fi support.
 
 #### `system.net.ip.get_cmd`
