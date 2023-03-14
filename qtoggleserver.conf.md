@@ -132,7 +132,7 @@ Defaults to `true`.
 
 Configures the interval, in seconds, at which the [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history) janitor routine will run. The routine will clean up samples that are older than the [retention](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history_retention) limit. Decrease the value of this setting if your system generates a large number of samples that need to be cleaned up when expired.
 
-Defaults to `600`.
+Defaults to `3600`.
 
 #### `core.listen_support`
 
