@@ -219,7 +219,7 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.host` - the Redis server hostname, defaults to `127.0.0.1`
      * `persist.port` - the Redis server port, defaults to `6379`
      * `persist.db` - the Redis database number, defaults to `0`
-     * `persist.history_support` - enables [history support](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history), defaults to `false` (use with care)
+     * `persist.samples_support` - enables samples support (used for [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history)), defaults to `false` (use with care)
  
  * MongoDB (`qtoggleserver.drivers.persist.MongoDriver`)
 
