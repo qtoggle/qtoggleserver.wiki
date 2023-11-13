@@ -11,7 +11,7 @@
  * [[Add-ons]]
  * [[Hub Setup]]
  * [[Select Persistence Driver]]
- * [[Filter Event Handlers]]
+ * [[Event Handlers]]
  * [[Template Notifications]]
 
 #### Usage
