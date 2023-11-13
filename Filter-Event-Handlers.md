@@ -12,7 +12,7 @@
 
 ## About
 
-Filter event handlers are used by [[add-ons]] to apply filters to events before processing them. Please refer to the documentation of respective add-ons to actually make use of filter event handlers - **you cannot use filter event handlers** directly. This page offsers details on configuring the filtering part of add-ons that make use of filter event handlers.
+Event handlers are used by [[add-ons]] to apply filters to events before processing them. Please refer to the documentation of respective add-ons to actually make use of event handlers - **you cannot use event handlers** directly. This page offers details on configuring the filtering part of add-ons that make use of event handlers.
 
 
 ## Usage
@@ -121,7 +121,7 @@ filter = {
 ...
 ```
 
-You can also specify a list of accepted values. Following example will process only events on ports with id `"bedroom_temperature"` or `"kitchken_temperature"`:
+You can also specify a list of accepted values. Following example will process only events on ports with id `"bedroom_temperature"` or `"kitchen_temperature"`:
 
 ##### `qtoggleserver.conf:`
 ``` ini
@@ -195,7 +195,7 @@ filter = {
 ...
 ```
 
-You can also specify a list of accepted values. Following example will process only events on devices with name `"bedroom_light"` or `"kitchken_ight"`:
+You can also specify a list of accepted values. Following example will process only events on devices with name `"bedroom_light"` or `"kitchen_ight"`:
 
 ##### `qtoggleserver.conf:`
 ``` ini
