@@ -87,7 +87,7 @@ The `stable` tag always corresponds to the current (most recent) stable version,
 
 When you're with the configuration and you're happy with the way qToggleServer container runs, you should remove `-it` and `--rm` command-line switches from the run command so that the container starts in *detached* (background) mode. It is a good idea to give the container a specific name, for later reference:
 
-    $ docker run --name=qtoggleserver -p 8888:8888 \
+    $ docker run -d --name=qtoggleserver -p 8888:8888 \
                  -v /path/on/host/qtoggleserver-data:/data \
                  -e TZ=Europe/Berlin \
                  qtoggle/qtoggleserver:stable
