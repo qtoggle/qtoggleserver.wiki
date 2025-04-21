@@ -404,6 +404,24 @@ Change this setting if you serve the entire frontend at a separate URL (such as 
 
 Defaults to `null`.
 
+#### `frontend.display_name`
+
+Configures the display name used by the frontend (including the PWA manifest file).
+
+Defaults to `"qToggleServer"`.
+
+#### `frontend.display_short_name`
+
+Configures the optional short version of the display name used by the frontend (including the PWA manifest file).
+
+Defaults to `null`.
+
+#### `frontend.description`
+
+Configures the description used by the frontend (including the PWA manifest file).
+
+Defaults to `"An application to control qToggleServer"`.
+
 #### `slaves`
 
 Groups options that control the [master/slave](https://github.com/qtoggle/docs/wiki/Master-Slave-Operation-1.0) operating mode.
