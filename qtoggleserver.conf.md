@@ -229,13 +229,13 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.port` - the MongoDB server port, defaults to `27017`
      * `persist.db` - the MongoDB database name, defaults to `qtoggleserver`
 
- * PostgreSQL (`qtoggleserver.drivers.persist.PostgreSQLDriver`)
+ * Postgres (`qtoggleserver.drivers.persist.PostgresDriver`)
 
     PostgreSQL driver accepts the following options:
     
-     * `persist.host` - the PostgreSQL server hostname (could also be used for connection URL), defaults to `127.0.0.1`
-     * `persist.port` - the PostgreSQL server port, defaults to `5432`
-     * `persist.db` - the PostgreSQL database name, defaults to `qtoggleserver`
+     * `persist.host` - the Postgres server hostname (could also be used for connection URL), defaults to `127.0.0.1`
+     * `persist.port` - the Postgres server port, defaults to `5432`
+     * `persist.db` - the Postgres database name, defaults to `qtoggleserver`
      * `persist.username` - the username used for authentication, unset by default
      * `persist.password` - the password used for authentication, unset by default
 

@@ -41,14 +41,14 @@ The MongoDB driver is suitable for systems that:
 
 You'll need to set up a MongoDB server as well as installing the `pymongo` Python package (`pip install pymongo`).
 
-#### PostgreSQL
+#### Postgres
 
-The PostgreSQL driver is suitable for systems that:
+The Postgres driver is suitable for systems that:
  * work with possibly many slave devices and/or ports
- * have the possibility to connect to a [PostgreSQL](https://www.postgresql.org/) server
+ * have the possibility to connect to a [Postgres](https://www.postgresql.org/) server
  * need to record history
 
-You'll need to set up a PostgreSQL server as well as installing the `asyncpg` Python package (`pip install asyncpg`).
+You'll need to set up a Postgres server as well as installing the `asyncpg` Python package (`pip install asyncpg`).
 
 
 ## Change Procedure
