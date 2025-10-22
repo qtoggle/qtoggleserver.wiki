@@ -8,9 +8,9 @@
     * [Versions](#versions)
     * [Detached Mode](#detached-mode)
 * [Installing Add-ons](#installing-add-ons)
-* [Using `docker-compose`](#using-docker-compose)
+* [Using `docker compose`](#using-docker-compose)
     * [Simple Example](#simple-example)
-    * [Running `docker-compose`](#running-docker-compose)
+    * [Running `docker compose`](#running-docker-compose)
     * [Redis](#redis)
 
 ---
@@ -70,7 +70,7 @@ You should set the timezone of your container by passing the `TZ` environment va
 
 By default, qToggleServer uses a JSON file to save data that needs to be persisted. You'll find it under the name `qtoggleserver-data.json` on the data volume.
 
-For larger setups, Redis persistence driver is highly recommended. See [[qtoggleserver.conf|qtoggleserver.conf#persist]] for details on how to configure the persistence driver. If in doubt, use [`docker-compose`](#using-docker-compose) to run the qToggleServer service along with a Redis service.
+For larger setups, Redis persistence driver is highly recommended. See [[qtoggleserver.conf|qtoggleserver.conf#persist]] for details on how to configure the persistence driver. If in doubt, use [`docker compose`](#using-docker-compose) to run the qToggleServer service along with a Redis service.
 
 ### Versions
 
@@ -112,8 +112,9 @@ You can now use `pip` to install Python packages. Your packages will be installe
 
 Don't forget to restart the qToggleServer main container.
 
+If you need some dependencies to be installed before the server starts, such as a list of add-ons or any other kind of Python packages, you can place a `requirements.txt` file in the root of the data folder. It will be used *once* to install all packages listed in it and will be removed afterwards.
 
-## Using `docker-compose`
+## Using `docker compose`
 
 ### Simple Example
 
@@ -133,19 +134,19 @@ services:
       - TZ=Europe/Berlin
 ```
 
-### Running `docker-compose`
+### Running `docker compose`
 
-To start `docker-compose`, just run the following command in the folder where your `docker-compose.yml` lives:
+To start `docker compose`, just run the following command in the folder where your `docker-compose.yml` lives:
 
-    $ docker-compose up
+    $ docker compose up
 
 This will start it in foreground. You can terminate it with Ctrl+C. Add the `-d` option to start it in detached (background) mode:
 
-    $ docker-compose up -d
+    $ docker compose up -d
 
 You can terminate it by running:
 
-    $ docker-compose down
+    $ docker compose down
 
 ### Redis
 
