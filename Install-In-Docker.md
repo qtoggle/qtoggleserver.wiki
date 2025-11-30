@@ -8,10 +8,11 @@
     * [Versions](#versions)
     * [Detached Mode](#detached-mode)
 * [Installing Add-ons](#installing-add-ons)
-* [Using `docker-compose`](#using-docker-compose)
+* [Using `docker compose`](#using-docker-compose)
     * [Simple Example](#simple-example)
-    * [Running `docker-compose`](#running-docker-compose)
+    * [Running `docker compose`](#running-docker-compose)
     * [Redis](#redis)
+* [Upgrading To New Version](#upgrading-to-new-version)
 
 ---
 
@@ -74,12 +75,12 @@ For larger setups, Redis persistence driver is highly recommended. See [[qtoggle
 
 ### Versions
 
-Available versions correspond to Docker image tags. For example, if you want to run version `0.17.1` instead of the current stable version, use:
+Available versions correspond to Docker image tags. For example, if you want to run version `0.28.4` instead of the current stable version, use:
 
     $ docker run -it --rm -p 8888:8888 \
                  -v /path/on/host/qtoggleserver-data:/data \
                  -e TZ=Europe/Berlin \
-                 qtoggle/qtoggleserver:0.17.1
+                 qtoggle/qtoggleserver:0.28.4
 
 The `stable` tag always corresponds to the current (most recent) stable version, while `latest` represents the latest release, including beta versions.
 
@@ -106,14 +107,14 @@ To install [[Add-ons]] or other Python packages, or to run any other desired com
                  qtoggle/qtoggleserver:stable \
                  /bin/bash
 
-You can now use `pip` to install Python packages. Your packages will be installed in the already activated virtual environment which lives on the data volume:
+You can now use `pip` to install Python packages. `pip` is actually a wrapper around `uv pip`, as `uv` is internally used by the container to manage packages and their dependencies. Your packages will be installed in the already activated virtual environment which lives on the data volume:
 
     # pip install <package>
 
 Don't forget to restart the qToggleServer main container.
 
 
-## Using `docker-compose`
+## Using `docker compose`
 
 ### Simple Example
 
@@ -121,7 +122,6 @@ A simpe `docker-compose.yml` file would look something like:
 
 ##### `docker-compose.yml:`
 ```yaml
-version: '3'
 services:
   qtoggleserver:
     image: qtoggle/qtoggleserver:stable
@@ -133,19 +133,19 @@ services:
       - TZ=Europe/Berlin
 ```
 
-### Running `docker-compose`
+### Running `docker compose`
 
-To start `docker-compose`, just run the following command in the folder where your `docker-compose.yml` lives:
+To start `docker compose`, just run the following command in the folder where your `docker-compose.yml` lives:
 
-    $ docker-compose up
+    $ docker compose up
 
 This will start it in foreground. You can terminate it with Ctrl+C. Add the `-d` option to start it in detached (background) mode:
 
-    $ docker-compose up -d
+    $ docker compose up -d
 
 You can terminate it by running:
 
-    $ docker-compose down
+    $ docker compose down
 
 ### Redis
 
@@ -155,7 +155,6 @@ Then you can add the `redis` service to your `docker-compose.yml`:
 
 ##### `docker-compose.yml:`
 ```yaml
-version: '3'
 services:
   qtoggleserver:
     image: qtoggle/qtoggleserver:stable
@@ -170,3 +169,12 @@ services:
     volumes:
       - /path/to/host/qtoggleserver-data/redis:/data
 ```
+
+
+## Upgrading To New Version
+
+Upgrading to a new version should be seamless: just change the desired version tag in your `docker-compose.yml` or in your commandline. Restarting the compose project will ensure you run your desired version of qToggleServer.
+
+If you upgrade to a version that's built on top of a different Python interpreter version (e.g. from 3.10 to 3.11), the virtualenv that's used to run qToggleServer and that lives in your data directory will be recreated. A reinstall of all previous packages into the new virtualenv will be attempted.
+
+The `/path/to/host/qtoggleserver-data/user` directory (the one that's mounted at `/data/user` inside the container) is guaranteed to be preserved across any kind of updates; you can safely place any custom scripts or files you need for a proper functioning of your qToggleServer setup.
