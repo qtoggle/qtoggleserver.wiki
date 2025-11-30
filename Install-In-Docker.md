@@ -71,7 +71,7 @@ You should set the timezone of your container by passing the `TZ` environment va
 
 By default, qToggleServer uses a JSON file to save data that needs to be persisted. You'll find it under the name `qtoggleserver-data.json` on the data volume.
 
-For larger setups, Redis persistence driver is highly recommended. See [[qtoggleserver.conf|qtoggleserver.conf#persist]] for details on how to configure the persistence driver. If in doubt, use [`docker-compose`](#using-docker-compose) to run the qToggleServer service along with a Redis service.
+For larger setups, Redis persistence driver is highly recommended. See [[qtoggleserver.conf|qtoggleserver.conf#persist]] for details on how to configure the persistence driver. If in doubt, use [`docker compose`](#using-docker-compose) to run the qToggleServer service along with a Redis service.
 
 ### Versions
 
@@ -113,6 +113,7 @@ You can now use `pip` to install Python packages. `pip` is actually a wrapper ar
 
 Don't forget to restart the qToggleServer main container.
 
+If you need some dependencies to be installed before the server starts, such as a list of add-ons or any other kind of Python packages, you can place a `requirements.txt` file in the root of the data folder. It will be used *once* to install all packages listed in it and will be removed afterwards.
 
 ## Using `docker compose`
 
