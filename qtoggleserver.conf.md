@@ -70,7 +70,7 @@ You probably don't need to change this option, unless you're doing some serious 
 
 #### `core`
 
-Groups options that control the functionality of qToggleServer's core, mostly dealing with [qToggle API](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1) tweakable parameters.
+Groups options that control the functionality of qToggleServer's core, mostly dealing with [qToggle API](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2) tweakable parameters.
 
 #### `core.device_name.get_cmd`
 
@@ -118,45 +118,58 @@ Defaults to `300`
 
 #### `core.backup_support`
 
-Enables or disables [backup & restore](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#backup--restore) support. You probably don't want to disable this option.
+Enables or disables [backup & restore](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#backup--restore) support. You probably don't want to disable this option.
 
 Defaults to `true`.
 
 #### `core.history_support`
 
-Enables or disables [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history) support. Keep in mind that the persistence driver must also support history. Leave this enabled unless you want to explicitly disable history support.
+Enables or disables [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#history) support. Keep in mind that the persistence driver must also support history. Leave this enabled unless you want to explicitly disable history support.
 
 Defaults to `true`.
 
 #### `core.history_janitor_interval`
 
-Configures the interval, in seconds, at which the [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history) janitor routine will run. The routine will clean up samples that are older than the [retention](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history_retention) limit. Decrease the value of this setting if your system generates a large number of samples that need to be cleaned up when expired.
+Configures the interval, in seconds, at which the [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#history) janitor routine will run. The routine will clean up samples that are older than the [retention](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#history_retention) limit. Decrease the value of this setting if your system generates a large number of samples that need to be cleaned up when expired.
 
 Defaults to `3600`.
 
 #### `core.listen_support`
 
-Enables or disables [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#listening) support. You probably don't want to disable this option.
+Enables or disables [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#listening) support. You probably don't want to disable this option.
 
 Defaults to `true`.
 
 #### `core.sequences_support`
 
-Enables or disables [sequences](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#post-portsidsequence) support. You probably don't want to disable this option.
+Enables or disables [sequences](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#post-portsidsequence) support. You probably don't want to disable this option.
 
 Defaults to `true`.
 
 #### `core.tls_support`
 
-Enables or disables [HTTPS (TLS)](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#https) support. You probably don't want to disable this option.
+Enables or disables [HTTPS (TLS)](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#https) support. You probably don't want to disable this option.
 
 Defaults to `true`.
 
 #### `core.virtual_ports`
 
-Sets the maximum number of [virtual ports](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#virtual-ports). Setting this to `0` effectively disables virtual ports. Increase this value if the default value simply isn't enough for your setup.
+Sets the maximum number of [virtual ports](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#virtual-ports). Setting this to `0` effectively disables virtual ports. Increase this value if the default value simply isn't enough for your setup.
 
 Defaults to `1024`.
+
+#### `core.device_attrs`
+
+This is a list of dictionaries containing additional device attributes and their definitions.
+
+Each dictionary contains at least two mandatory options:
+
+ * `name`, representing the attribute name
+ * `driver`, representing the Python path to the attribute definition driver class
+
+The rest of the options are passed as arguments to the class constructor.
+
+Defaults to `[]`.
 
 #### `server`
 
@@ -219,7 +232,7 @@ qToggleServer comes with the following drivers (although others may be provided 
      * `persist.host` - the Redis server hostname, defaults to `127.0.0.1`
      * `persist.port` - the Redis server port, defaults to `6379`
      * `persist.db` - the Redis database number, defaults to `0`
-     * `persist.samples_support` - enables samples support (used for [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#history)), defaults to `false` (use with care)
+     * `persist.samples_support` - enables samples support (used for [history](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#history)), defaults to `false` (use with care)
  
  * MongoDB (`qtoggleserver.drivers.persist.MongoDriver`)
 
@@ -446,7 +459,7 @@ Defaults to `60`.
 
 #### `slaves.keepalive`
 
-Sets the timeout, in seconds, to use when [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#listening) for slave device notifications. Lower values offer a better offline detection time but increase the unnecessary traffic, especially when dealing with many slave devices.
+Sets the timeout, in seconds, to use when [listening](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#listening) for slave device notifications. Lower values offer a better offline detection time but increase the unnecessary traffic, especially when dealing with many slave devices.
 
 Defaults to `10`.
 
@@ -576,7 +589,7 @@ Defaults to `300`.
 
 #### `webhooks`
 
-Groups options that control the [webhooks](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#webhooks) functionality.
+Groups options that control the [webhooks](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#webhooks) functionality.
 
 *This functionality is currently not implemented in qToggleServer*.
 
@@ -588,7 +601,7 @@ Defaults to `false`.
 
 #### `reverse`
 
-Groups options that control the [reverse API calls](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.1#the-reverse-api-calls-mechanism) mechanism.
+Groups options that control the [reverse API calls](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.2#the-reverse-api-calls-mechanism) mechanism.
 
 *This functionality is currently not implemented in qToggleServer*.
 
