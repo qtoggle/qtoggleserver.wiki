@@ -648,3 +648,18 @@ This is a dictionary that allows assigning ports a different identifier than the
     port_mappings = {
         gpio13 = kitchen_light
     }
+
+#### `metadata`
+
+This is a list of dictionaries containing metadata entries to be added to qToggleServer.
+
+Each dictionary contains at least one mandatory option called `name`, representing the dotted name of the metadata entry (e.g. `my_meta.sub.key`) and one of the following:
+
+ * `value` - the actual value of the metadata (can be any data type)
+ * `cmd` - a command used to obtain the value; the expected output is:
+
+       QS_VALUE=<value>
+
+If a `cmd` is specified, option `sensitive` set to `true` can be used to prevent writing sensitive values to log.
+
+Defaults to `[]`.
