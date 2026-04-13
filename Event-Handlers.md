@@ -6,6 +6,7 @@
      * [Port Attributes](#port-attributes)
      * [Device Attributes](#device-attributes)
      * [Slave Device Attributes](#slave-device-attributes)
+     * [General Expression](#general-expression)
 
 ---
 
@@ -218,3 +219,18 @@ filter = {
 ```
 
 To react on transitions _from any_ or _to any_ attribute value, simply use `any`, e.g. `slave_enabled_transition = [any, true]`
+
+### General Expression
+
+To process only events that satisfy an arbitrary [expression](https://github.com/qtoggle/docs/wiki/Expressions), use `expression = "<expression>"`. The expression is evaluated each time an event is received, and the event is accepted only if the expression evaluates to a truthy value. Following example will process only events when port `sensor1` has a value greater than 50:
+
+##### `qtoggleserver.conf:`
+``` ini
+filter = {
+    expression = "GT($sensor1, 50)"
+    ...
+}
+...
+```
+
+You can combine `expression` with any other filter keys. The event must satisfy all conditions to be accepted.
