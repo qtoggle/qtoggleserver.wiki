@@ -95,7 +95,7 @@ filter = {
 ...
 ```
 
-If you want to handle events that occur on a port value transition, use `port_value_transition = [<from_value>, <to_value>]`. Following example will process only events on ports whose value has just became `true`:
+If you want to handle events that occur on a port value transition, use `port_value_transition = [<from_value>, <to_value>]`. Following example will process only events on ports whose value has just become `true`:
 
 ##### `qtoggleserver.conf:`
 ``` ini
