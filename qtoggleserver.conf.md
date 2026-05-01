@@ -94,7 +94,7 @@ Defaults to `null`.
 
 #### `core.tick_interval`
 
-Indicates how often to poll the registered ports, reading their values and updating associated expressions. It is specified as a number of milliseconds. Don't change this option unless you know what you're doing.
+Indicates the _default_ value for the interval between update ticks. This represents how often to poll the registered ports, reading their values and updating associated expressions. It is specified as a number of milliseconds. This setting is also available as a device attribute.
 
 Defaults to `50`
 
