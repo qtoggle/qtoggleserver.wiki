@@ -14,7 +14,6 @@
     * [`webhooks`](#webhooks)
     * [`reverse`](#reverse)
     * [`event_handlers`](#event_handlers)
-    * [`peripherals`](#peripherals)
     * [`ports`](#ports)
     * [`port_mappings`](#port_mappings)
 
@@ -622,14 +621,6 @@ Defaults to `5`.
 This is a list of dictionaries containing event handlers to be added to the qToggleServer events system.
 
 Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the event handler class. The rest of the options are passed as arguments to the class constructor.
-
-Defaults to `[]`.
-
-#### `peripherals`
-
-This is a list of dictionaries containing peripherals to be added to qToggleServer.
-
-Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the peripheral class. The rest of the options are passed as arguments to the class constructor.
 
 Defaults to `[]`.
 
