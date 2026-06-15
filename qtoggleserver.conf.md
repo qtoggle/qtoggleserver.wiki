@@ -627,7 +627,7 @@ Defaults to `[]`.
 
 #### `peripherals`
 
-This is a list of dictionaries containing peripherals to be added to qToggleServer.
+This is a list of dictionaries containing peripherals to be added to qToggleServer. Keep in mind that these are _static_ peripherals (can't be altered/removed from UI) and that peripherals are normally added via UI or API calls.
 
 Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the peripheral class. The rest of the options are passed as arguments to the class constructor.
 
