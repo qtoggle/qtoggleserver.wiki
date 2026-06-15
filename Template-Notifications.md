@@ -27,8 +27,8 @@ event_handlers = [
     {
         ...
         template = {
-            title = "An event on {{port.get_display_name()}}"
-            body = "Your message body for port {{port.get_display_name()}}"
+            title = "An event on {{port.get_pretty_name()}}"
+            body = "Your message body for port {{port.get_pretty_name()}}"
         }
         ...
     }
@@ -49,7 +49,7 @@ event_handlers = [
         templates = {
             value-change = {
                 title = "Value change event"
-                body = "Port {{port.get_display_name()}} is now {{port.get_display_value()}} (was {{port.get_display_value(old_value)}})"
+                body = "Port {{port.get_pretty_name()}} is now {{port.get_pretty_value()}} (was {{port.get_pretty_value(old_value)}})"
             }
             ...
         }
@@ -69,7 +69,7 @@ When rendering templates, all templates receive the following common context var
  * `type` - the event type, as string (e.g. `value-change`)
  * `timestamp` - the Unix timestamp of the event
  * `moment` - the event moment, as datetime object
- * `display_moment` - the formatted event moment, as string
+ * `pretty_moment` - the formatted event moment, as string
  * `public_url` - the value of the public URL setting
  * `device_attrs` - a dictionary with current device attributes
  * `port_attrs` - a dictionary indexed by port id, containing current attributes of each port

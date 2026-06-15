@@ -39,7 +39,7 @@ User-provided drivers can be placed in any folder covered by the Python interpre
 
 ## Installing And Using Peripheral Drivers
 
-Most peripheral drivers come in the form of an [add-on](Add-ons) and are installable using `pip`. Adding a port to qToggleServer is done by adding an entry in the [`peripherals`](https://github.com/qtoggle/qtoggleserver/wiki/qtoggleserver.conf#peripherals) section of the `qtoggleserver.conf` file. Follow the add-on documentation in order to install and add it to qToggleServer.
+Most peripheral drivers come in the form of an [add-on](Add-ons) and are installable using `pip`. Adding a port to qToggleServer is done via the _Peripherals_ section of the frontend. Follow the add-on documentation in order to install and add it to qToggleServer.
 
 
 ## Writing Peripheral Drivers
