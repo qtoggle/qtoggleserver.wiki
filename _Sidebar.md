@@ -9,7 +9,7 @@
  * [[Port Drivers]]
  * [[Peripheral Drivers]]
  * [[Add-ons]]
- * [[Hub Setup]]
+ * [[Controller Setup]]
  * [[Select Persistence Driver]]
  * [[Event Handlers]]
  * [[Template Notifications]]
