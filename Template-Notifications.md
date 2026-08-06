@@ -71,10 +71,10 @@ When rendering templates, all templates receive the following common context var
  * `moment` - the event moment, as datetime object
  * `pretty_moment` - the formatted event moment, as string
  * `public_url` - the value of the public URL setting
- * `device_attrs` - a dictionary with current device attributes
+ * `device_attrs` - a dictionary with current device attributes, including slave device attributes using
+   `<slave_name>:<attr_name>` keys (e.g. `second_device:uptime`)
  * `port_attrs` - a dictionary indexed by port id, containing current attributes of each port
  * `port_values` - a dictionary indexed by port id, containing current value of each port
- * `slave_attrs` - a dictionary indexed by slave device name, containing current attributes of each slave device
  * `metadata` - a dictionary with all the metadata catalog entries
 
 Depending on the event type, other variables are available via the template context:
