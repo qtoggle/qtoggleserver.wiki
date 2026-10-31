@@ -243,4 +243,4 @@ Port, device and slave device filters only accept events about their kind of obj
 
 For port events, the attributes of the event's port (e.g. `$sensor1:unit`) are the ones the event carries, which may differ from the port's current attributes by the time the event is handled.
 
-Port values in expressions (e.g. `$sensor1`) are the ports' last values when the event is handled, just like in port value expressions. This includes the event's own port. Its value may differ from the one the event carries, e.g. when the port has changed again since, or when a write to it is still pending. To filter on the value the event carries, use `port_value`.
+Port values in expressions (e.g. `$sensor1`) are the ports' last values when the event is handled, just like in port value expressions. This includes the event's own port. Its value may differ from the one the event carries, e.g. when the port has changed again since, or when a write to it is still pending. To filter on the value the event carries, use `port_value`, or `$sensor1?` in the expression: for the event's own port, it gives the value the event carries.
