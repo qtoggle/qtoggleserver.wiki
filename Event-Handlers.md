@@ -96,6 +96,8 @@ filter = {
 ...
 ```
 
+The expression's result is compared with the value the event carries. Inside the expression, port values are the ports' last values when the event is handled (see below).
+
 If you want to handle events that occur on a port value transition, use `port_value_transition = [<from_value>, <to_value>]`. Following example will process only events on ports whose value has just become `true`:
 
 ##### `qtoggleserver.conf:`
@@ -240,3 +242,5 @@ You can combine `expression` with any other filter keys. The event must satisfy 
 Port, device and slave device filters only accept events about their kind of object. So a filter that combines, say, `port_<attribute>` and `device_<attribute>` keys matches no event at all. `type` and `expression` alone accept events of any kind.
 
 For port events, the attributes of the event's port (e.g. `$sensor1:unit`) are the ones the event carries, which may differ from the port's current attributes by the time the event is handled.
+
+Port values in expressions (e.g. `$sensor1`) are the ports' last values when the event is handled, just like in port value expressions. This includes the event's own port. Its value may differ from the one the event carries, e.g. when the port has changed again since, or when a write to it is still pending. To filter on the value the event carries, use `port_value`.
