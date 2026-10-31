@@ -74,6 +74,8 @@ filter = {
 ...
 ```
 
+Use `port_value = null` to process only events on ports whose value is unavailable.
+
 You can also specify a list of accepted values:
 
 ##### `qtoggleserver.conf:`
@@ -124,6 +126,8 @@ filter = {
 ...
 ```
 
+Use `null` as the value (e.g. `port_unit = null`) to process only events on ports that don't have that attribute.
+
 You can also specify a list of accepted values. Following example will process only events on ports with id `"bedroom_temperature"` or `"kitchen_temperature"`:
 
 ##### `qtoggleserver.conf:`
@@ -163,6 +167,8 @@ filter = {
 ...
 ```
 
+Use `null` as the value to process only events on device when it doesn't have that attribute.
+
 You can also specify a list of accepted values. Following example will process only events when device's IP address is one of the given values:
 
 ##### `qtoggleserver.conf:`
@@ -199,6 +205,8 @@ filter = {
 }
 ...
 ```
+
+Use `null` as the value to process only events on slave devices that don't have that attribute.
 
 You can also specify a list of accepted values. Following example will process only events on devices with name `"bedroom_light"` or `"kitchen_ight"`:
 
