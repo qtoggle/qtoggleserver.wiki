@@ -49,7 +49,7 @@ event_handlers = [
         templates = {
             value-change = {
                 title = "Value change event"
-                body = "Port {{port.get_pretty_name()}} is now {{port.get_pretty_value()}} (was {{port.get_pretty_value(old_value)}})"
+                body = "Port {{port.get_pretty_name()}} is now {{port.get_pretty_value(new_value)}} (was {{port.get_pretty_value(old_value)}})"
             }
             ...
         }
