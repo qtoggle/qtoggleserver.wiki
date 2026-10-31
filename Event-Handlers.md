@@ -236,3 +236,5 @@ filter = {
 ```
 
 You can combine `expression` with any other filter keys. The event must satisfy all conditions to be accepted.
+
+For port events, the attributes of the event's port (e.g. `$sensor1:unit`) are the ones the event carries, which may differ from the port's current attributes by the time the event is handled.
