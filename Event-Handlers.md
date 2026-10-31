@@ -237,4 +237,6 @@ filter = {
 
 You can combine `expression` with any other filter keys. The event must satisfy all conditions to be accepted.
 
+Port, device and slave device filters only accept events about their kind of object. So a filter that combines, say, `port_<attribute>` and `device_<attribute>` keys matches no event at all. `type` and `expression` alone accept events of any kind.
+
 For port events, the attributes of the event's port (e.g. `$sensor1:unit`) are the ones the event carries, which may differ from the port's current attributes by the time the event is handled.
