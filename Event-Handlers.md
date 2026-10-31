@@ -146,6 +146,8 @@ filter = {
 
 To react on transitions _from any_ or _to any_ attribute value, simply use `any`, e.g. `port_enabled_transition = [any, true]`
 
+A transition filter only matches the event that reports the change. `port_value_transition` matches `value-change` events. `port_<attribute>_transition` matches `port-update` and `port-add` events. All other events are rejected. So a filter that combines a value transition with an attribute transition matches no event at all.
+
 ### Device Attributes
 
 To process only device events that occur on a device having a certain attribute, use `device_<attribute> = <value>`. Following example will process only events on device when its battery is low:

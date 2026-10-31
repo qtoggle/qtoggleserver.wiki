@@ -73,17 +73,24 @@ When rendering templates, all templates receive the following common context var
  * `public_url` - the value of the public URL setting
  * `device_attrs` - a dictionary with current device attributes, including slave device attributes using
    `<slave_name>:<attr_name>` keys (e.g. `second_device:uptime`)
- * `port_attrs` - a dictionary indexed by port id, containing current attributes of each port
- * `port_values` - a dictionary indexed by port id, containing current value of each port
+ * `port_attrs` - a dictionary indexed by port id, containing current attributes of each port; for port events, the
+   event's port has the attributes the event carries
+ * `port_values` - a dictionary indexed by port id, containing the last value of each port, as `$port_id` gives it
+   in expressions
+ * `port_read_values` - a dictionary indexed by port id, containing the last read value of each port; for port
+   events, the event's port has the value the event carries
+ * `port_written_values` - a dictionary indexed by port id, containing the last written value of each port
  * `metadata` - a dictionary with all the metadata catalog entries
+
+Secrets, such as `wifi_key` and password hashes, are left out of all attribute dictionaries.
 
 Depending on the event type, other variables are available via the template context:
 
 #### Context For `value-change` Events
 
  * `port` - the port object whose value has changed
- * `old_value` - the previous port value
- * `new_value` - the new port value
+ * `old_value` - the port's last read value before the read that changed it
+ * `new_value` - the port's last read value after the read that changed it
  * `attrs` - a dictionary with current port attributes
 
 #### Context For `port-update` Events
@@ -94,19 +101,21 @@ Depending on the event type, other variables are available via the template cont
  * `changed_attrs` - a dictionary with changed attributes, each element being a pair of (old, new) attribute value
  * `added_attrs` - a dictionary with newly added attributes
  * `removed_attrs` - a dictionary with removed attributes
- * `value` - the current port value
+ * `value` - the port's last read value when the event was triggered
 
 #### Context For `port-add` Events
 
  * `port` - the port object that has been added
  * `attrs` - a dictionary with current port attributes
- * `value` - the current port value
+ * `value` - the port's last read value when the event was triggered
 
 #### Context For `port-remove` Events
 
  * `port` - the port object that has been removed
  * `attrs` - a dictionary with last known port attributes
- * `value` - the last port value
+ * `value` - the port's last read value
+
+The removed port is still present in `port_values`, `port_read_values`, `port_written_values` and `port_attrs`.
 
 #### Context For `device-update` Events
 
