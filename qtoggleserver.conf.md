@@ -167,6 +167,13 @@ Each dictionary contains at least two mandatory options:
  * `name`, representing the attribute name
  * `driver`, representing the Python path to the attribute definition driver class
 
+Two more options are optional:
+
+ * `group`, the group in which clients show the attribute, such as `"General"`
+ * `order`, a number that places the attribute in its group and the group among the others
+
+They replace any group and order the driver sets. See [Groups and Order](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#groups-and-order) for the standard groups and their order numbers.
+
 The rest of the options are passed as arguments to the class constructor.
 
 Defaults to `[]`.
