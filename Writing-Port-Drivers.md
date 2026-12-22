@@ -3,6 +3,7 @@
  * [Making Port Read-only](#making-port-read-only)
  * [An Additional Attribute](#an-additional-attribute)
  * [Another Additional Attribute](#another-additional-attribute)
+ * [Attribute Definition Fields](#attribute-definition-fields)
  * [Attribute Getters & Setters](#attribute-getters--setters)
  * [Port Tweaks](#port-tweaks)
  * [Further Reading](#further-reading) 
@@ -161,6 +162,97 @@ class SimplePort(ports.Port):
 ```
 
 Defining the getter/setter pair allows us to implement custom logic when reading and writing the attribute value.
+
+
+## Attribute Definition Fields
+
+The API specification describes all the fields of an [attribute definition](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#attributes), such as `min`, `max`, `pattern`, `choices` or `unit`. The server checks new values against them, so your setter only gets values that match. Every definition needs a `type`, a `description` and a `modifiable` field.
+
+### Lists, Objects and Unions
+
+An attribute may hold more than a simple value. See [Lists, Objects and Unions](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#lists-objects-and-unions) for all the details.
+
+##### `simpleport.py:`
+``` python
+...
+class SimplePort(ports.Port):
+    ADDITIONAL_ATTRDEFS = {
+        ...
+        'tones': {
+            'display_name': 'Tones',
+            'description': 'The tones to play, in hertz.',
+            'type': 'list',
+            'items': {'type': 'number', 'integer': True, 'min': 20, 'max': 20000},
+            'max': 8,
+            'modifiable': True
+        },
+        'request': {
+            'display_name': 'Request',
+            'description': 'How to reach your port.',
+            'type': 'object',
+            'properties': {
+                'url': {'type': 'string', 'display_name': 'URL', 'required': True, 'min': 1},
+                'timeout': {'type': 'number', 'default': 10},
+                'headers': {'type': 'object', 'values': {'type': 'string'}}
+            },
+            'modifiable': True
+        },
+        'address': {
+            'display_name': 'Address',
+            'description': 'A register number, or a hexadecimal text such as 0x1F.',
+            'type': 'union',
+            'variants': [
+                {'type': 'number', 'integer': True, 'min': 0},
+                {'type': 'string', 'pattern': '^0x[0-9a-fA-F]+$'}
+            ],
+            'modifiable': True
+        }
+    }
+
+    def __init__(self, port_id):
+        super().__init__(port_id)
+
+        self._tones = []
+        self._request = {'url': 'http://example.com'}
+        self._address = 16
+...
+```
+
+ * `tones` is a list. `min` and `max` limit the number of items, and `unique` refuses items that repeat.
+ * `request` is an object with fixed keys. Its `headers` are an object whose keys are free, so any text is a valid key.
+ * `address` is a union: its value may match any of the `variants`.
+
+The `default` field only tells clients what a missing key means. The server doesn't fill it in, so use the same value in your code, e.g. `self._request.get('timeout', 10)`.
+
+### Passwords and Other Secrets
+
+Set `sensitive` to `True` for attributes that hold a secret, such as a password or a token. Clients, expressions, event handlers and logs then see only `"set"`, or an empty text when there is no value. Your port still has the actual value, in `self._<name>` or through `get_attr()`.
+
+### Fields for the Server Only
+
+Fields that start with an underscore are never sent to clients:
+
+ * `_enabled` tells whether the port has the attribute. Use a function to decide while the port is running.
+ * `_persisted` set to `False` keeps the server from restoring the saved value when it starts. Use it when the actual value is kept somewhere else, such as on your hardware.
+
+The names of your own private fields may start with an underscore, too.
+
+The `_enabled`, `modifiable`, `min` and `max` fields may be functions, which may be `async`. They are called with the port:
+
+``` python
+'level': {
+    'description': 'The volume level.',
+    'type': 'number',
+    'modifiable': lambda port: port.is_enabled(),
+    ...
+}
+```
+
+The results are kept until an attribute of the port is set. Call `self.invalidate_attrdefs()` when they change for another reason.
+
+### Attribute Names
+
+The API specification has a list of [reserved identifiers](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#reserved-identifiers), which can't be used as attribute names. Since the server looks for attribute values in `self._<name>`, also stay away from names that the port class itself uses, such as `loaded`, `schema`, `sequence` or `removed`.
 
 
 ## Attribute Getters & Setters
