@@ -82,7 +82,8 @@ When rendering templates, all templates receive the following common context var
  * `port_written_values` - a dictionary indexed by port id, containing the last written value of each port
  * `metadata` - a dictionary with all the metadata catalog entries
 
-Secrets, such as `wifi_key` and password hashes, are left out of all attribute dictionaries.
+Password hashes are left out of all attribute dictionaries. Sensitive attributes, such as `wifi_key`, only tell whether
+they are set.
 
 Depending on the event type, other variables are available via the template context:
 
