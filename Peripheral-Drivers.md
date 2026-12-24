@@ -3,6 +3,12 @@
 * [What Are Peripheral Drivers?](#what-are-peripheral-drivers)
 * [Location On Disk](#location-on-disk)
 * [Installing And Using Peripheral Drivers](#installing-and-using-peripheral-drivers)
+    * [Adding A Peripheral](#adding-a-peripheral)
+    * [The Name](#the-name)
+    * [Passwords](#passwords)
+    * [Editing As JSON](#editing-as-json)
+    * [Drivers That Are Not In The List](#drivers-that-are-not-in-the-list)
+    * [Peripherals In The Configuration File](#peripherals-in-the-configuration-file)
 * [Writing Peripheral Drivers](#writing-peripheral-drivers)
 
 ---
@@ -39,7 +45,42 @@ User-provided drivers can be placed in any folder covered by the Python interpre
 
 ## Installing And Using Peripheral Drivers
 
-Most peripheral drivers come in the form of an [add-on](Add-ons) and are installable using `pip`. Adding a port to qToggleServer is done via the _Peripherals_ section of the frontend. Follow the add-on documentation in order to install and add it to qToggleServer.
+Most peripheral drivers come in the form of an [add-on](Add-ons). Once you have [installed the add-on](Add-ons#installation), its drivers show up in the web app.
+
+### Adding A Peripheral
+
+1. Open _Peripherals_ and choose _Add Peripheral_.
+2. Pick the driver. You can search the list by name.
+3. Fill in the form. Each driver has its own fields, with a short description where it helps. Fields marked with `*` are mandatory. The others show their default value for as long as you leave them empty.
+4. Choose _Add_.
+
+The ports of the peripheral show up in the _Ports_ section.
+
+### The Name
+
+The _Name_ is optional. It becomes the id of the peripheral, and the prefix of its ports: the port `temperature` of a peripheral called `boiler` is `boiler.temperature`. Give each peripheral a name if you have more than one with the same driver, so that their ports don't clash.
+
+If you change the name later, the ids of its ports change too. Their settings are kept, but their history is lost, and expressions and dashboards that use the old ids must be updated by hand.
+
+The _Display Name_ is only a label. You can change it at any time.
+
+### Passwords
+
+Once saved, a password is never shown again; the field only tells that there is one. It stays the same until you type a new one.
+
+### Editing As JSON
+
+The _Form | JSON_ switch shows the whole peripheral as one JSON text. Both views follow each other. This is useful for copying a peripheral, or for trying an example from the documentation of an add-on: paste it into the JSON view, then go back to the form.
+
+Saved passwords show as `"set"` in the JSON. Leave them like that to keep them.
+
+### Drivers That Are Not In The List
+
+Pick _Custom_ to use a driver that is not in the list, such as one of your own. Type the full path of its class, such as `mypackage.MyPeripheral`. You may have to write its parameters as JSON.
+
+### Peripherals In The Configuration File
+
+Peripherals can also be defined in the [`peripherals`](qtoggleserver.conf#peripherals) section of the configuration file. Those can't be changed or removed in the web app.
 
 
 ## Writing Peripheral Drivers

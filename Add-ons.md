@@ -21,14 +21,17 @@ You can browse the add-ons that are maintained by the qToggle team [here](https:
 
 ## Installation
 
-Installing add-ons is just like installing any other Python package, using `pip`.
+How you install an add-on depends on how you run qToggleServer:
 
-A few remarks:
+ * **On [qToggleOS](https://github.com/qtoggle/qtoggleos)**, run `addons install <package>`. See [Installing Add-ons](https://github.com/qtoggle/qtoggleos/wiki/Installing-Add-ons).
+ * **In a Docker container**, use `pip` inside the container. See [Install In Docker](Install-In-Docker#installing-add-ons).
+ * **As a Python package**, use `pip`, as shown below.
+
+Restart qToggleServer after you install an add-on. Then follow the instructions of the add-on. Drivers for peripherals are used from the web app, as described in [Peripheral Drivers](Peripheral-Drivers#installing-and-using-peripheral-drivers).
+
+A few remarks about `pip`:
  * If you installed qToggleServer system-wide, as `root`, you'll have to run the following commands using `sudo`.
  * If you installed qToggleServer in a virtual environment, you'll have to activate it first.
- * The `pip` command may default to Python 2.x on your system; in that case, you'll need to use `pip3`.
-
-Each add-on has specific instructions on how to configure and use it. After installation, just follow the add-on instructions and configure it as indicated.
 
 ### Installing From PyPI
 
