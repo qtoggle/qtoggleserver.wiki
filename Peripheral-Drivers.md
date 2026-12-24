@@ -71,7 +71,7 @@ Once saved, a password is never shown again; the field only tells that there is 
 
 The _Form | JSON_ switch shows the whole peripheral as one JSON text. Both views follow each other. This is useful for copying a peripheral, or for trying an example from the documentation of an add-on: paste it into the JSON view, then go back to the form.
 
-Saved passwords show as `"set"` in the JSON. Leave them like that to keep them.
+Saved passwords show as `"set"` in the JSON. Leave them like that to keep them. When you copy a peripheral, type the actual passwords instead.
 
 ### Drivers That Are Not In The List
 
