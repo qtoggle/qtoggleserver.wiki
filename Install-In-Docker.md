@@ -178,4 +178,6 @@ Upgrading to a new version should be seamless: just change the desired version t
 
 If you upgrade to a version that's built on top of a different Python interpreter version (e.g. from 3.10 to 3.11), the virtualenv that's used to run qToggleServer and that lives in your data directory will be recreated. A reinstall of all previous packages into the new virtualenv will be attempted.
 
+When the container first starts with a new version of qToggleServer, it also upgrades all the installed [add-ons](Add-ons). This needs a connection to the Internet; without it, qToggleServer starts with the add-ons that it has, and the upgrade is tried again at the next start. Add-ons that were installed from a URL are left alone.
+
 The `/path/to/host/qtoggleserver-data/user` directory (the one that's mounted at `/data/user` inside the container) is guaranteed to be preserved across any kind of updates; you can safely place any custom scripts or files you need for a proper functioning of your qToggleServer setup.

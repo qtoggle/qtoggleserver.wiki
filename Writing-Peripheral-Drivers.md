@@ -6,6 +6,7 @@
     * [Humidity Port Class](#humidity-port-class)
     * [Base Peripheral Port Class](#base-peripheral-port-class)
     * [Extra Port Parameters](#extra-port-parameters)
+    * [Parameters In The User Interface](#parameters-in-the-user-interface)
     * [Custom Port IDs](#custom-port-ids)
     * [Enabling And Disabling](#enabling-and-disabling)
     * [Online And Offline](#online-and-offline)
@@ -53,7 +54,7 @@ class SerialTH(Peripheral):
     TIMEOUT = 0.1       # In seconds
     QUERY_INTERVAL = 5  # In seconds
 
-    def __init__(self, name, serial_port):
+    def __init__(self, *, serial_port, **kwargs):
         # Open serial port
         self._serial = serial.Serial(serial_port, self.BAUD_RATE, timeout=self.TIMEOUT)
         self._serial_port = serial_port
@@ -62,7 +63,7 @@ class SerialTH(Peripheral):
         self._last_query_time = 0
         self._last_values = (None, None)
 
-        super().__init__(name)
+        super().__init__(**kwargs)
 
     def query(self):
         # Send the request
@@ -86,7 +87,7 @@ class SerialTH(Peripheral):
         return self._last_values
 ```
 
-Each peripheral has a `name`. Names are normally given by the user of your driver (e.g. `kitchen_thermometer`) and will be used later, when building associated port ids. We also need to pass the `serial_port` as a parameter, to allow the user to specify their serial port, instead of hardcoding it.
+Each peripheral has a `name`. Names are normally given by the user of your driver (e.g. `kitchen_thermometer`) and will be used later, when building associated port ids. The base class takes care of the name and of a few other things, which reach it through `**kwargs`. We also need to pass the `serial_port` as a parameter, to allow the user to specify their serial port, instead of hardcoding it.
 
 We define a `query` method that offers a very simple implementation of the above text protocol. It returns a tuple with (temperature, humidity) pair. The `get_values` method ensures values are queried every 5 seconds.
 
@@ -106,7 +107,7 @@ class Temperature(PeripheralPort):
 
     async def read_value(self):
         values = self.get_peripheral().get_values()
-        return [0]
+        return values[0]
 ```
 
 Peripheral ports must inherit from `PeripheralPort`. Peripheral ports have a `get_peripheral()` that will return their associated peripheral instance. But how do we associate the port to the peripheral? We have to define the `make_port_args` method inside our peripheral class. It will return a list of port classes to be associated to the peripheral:
@@ -116,7 +117,7 @@ Peripheral ports must inherit from `PeripheralPort`. Peripheral ports have a `ge
 ...
 class SerialTH(Peripheral):
     ...
-    def make_port_args(self):
+    async def make_port_args(self):
         return [
             Temperature
         ]
@@ -165,7 +166,7 @@ Don't forget to add it to peripheral's `make_port_args`:
 ...
 class SerialTH(Peripheral):
     ...
-    def make_port_args(self):
+    async def make_port_args(self):
         return [
             Temperature,
             Humidity
@@ -210,12 +211,12 @@ Suppose now that we want to specify a configurable offset to be added to the por
 ...
 class SerialTH(Peripheral):
     ...
-    def __init__(self, name, serial_port, temperature_offset=0, humidity_offset=0):
+    def __init__(self, *, serial_port, temperature_offset=0, humidity_offset=0, **kwargs):
         self._temperature_offset = temperature_offset
         self._humidity_offset = humidity_offset
         ...
 
-    def make_port_args(self):
+    async def make_port_args(self):
         return [
             {'driver': Temperature, 'offset': self._temperature_offset},
             {'driver': Humidity, 'offset': self._humidity_offset}
@@ -232,7 +233,7 @@ class SerialTHPort(PeripheralPort):
     ...
     def __init__(self, offset, peripheral):
         self._offset = offset
-        super.__init__(peripheral)
+        super().__init__(peripheral)
     
     async def read_value(self):
         values = self.get_peripheral().get_values()
@@ -263,6 +264,73 @@ peripherals = [
 ]
 ...
 ```
+
+### Parameters In The User Interface
+
+Users add and edit peripherals in a form that shows the parameters of your driver. The server finds out most of it from the *type hints* of your constructor: the names and the types of the parameters, their defaults, and which ones are mandatory. So add type hints to all of them:
+
+##### `serialth.py:`
+``` python
+...
+class SerialTH(Peripheral):
+    ...
+    def __init__(
+        self,
+        *,
+        serial_port: str,
+        temperature_offset: float = 0,
+        humidity_offset: float = 0,
+        **kwargs
+    ):
+    ...
+```
+
+Always name a parameter in the constructor. The server doesn't know about those that you only take out of `kwargs`, and refuses them.
+
+What type hints can't tell goes into `PARAMS`, by parameter name. The definitions have the same fields as [attribute definitions](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#attributes):
+
+##### `serialth.py:`
+``` python
+...
+class SerialTH(Peripheral):
+    DISPLAY_NAME = 'SerialTH Sensor'
+    DESCRIPTION = 'Reads the temperature and humidity through a serial port.'
+
+    PARAMS = {
+        'serial_port': {
+            'display_name': 'Serial Port',
+            'description': 'The path of the serial device, such as /dev/ttyUSB0.',
+            'min': 1,                # at least one character
+            'group': 'Connection',   # the section of the form
+            'order': 10
+        },
+        'temperature_offset': {'display_name': 'Temperature Offset', 'group': 'Offsets', 'order': 20},
+        'humidity_offset': {'display_name': 'Humidity Offset', 'group': 'Offsets', 'order': 30}
+    }
+    ...
+```
+
+`DISPLAY_NAME` is how your driver is called in the list of drivers, and the optional `DESCRIPTION` is shown below it. Subclasses don't inherit these two.
+
+A few more things that `PARAMS` can do:
+
+ * `'sensitive': True` marks a password. The API only tells whether it is set, and the form shows a password field. Don't use it inside lists or maps.
+ * `'choices': [{'value': 'a', 'display_name': 'First'}, ...]` gives the user a list to choose from.
+ * A `dict` type hint says nothing about its content. Describe it with `'type': 'object'` and either `'properties'`, for fixed keys, or `'values'`, for free ones. Otherwise, the user has to write it as JSON.
+ * `None` instead of a definition leaves a parameter out, such as one that your driver sets for its parent class.
+ * Subclasses add their own `PARAMS` to those of their parents.
+
+The API refuses values that don't match, so your constructor doesn't have to check them again. Peripherals that are already saved are always loaded, even if their parameters are wrong; the server only logs a warning.
+
+If you distribute your driver as a package, list it in its `pyproject.toml`. Otherwise, the list of drivers only shows it while a peripheral uses it:
+
+##### `pyproject.toml:`
+``` toml
+[project.entry-points."qtoggleserver.peripherals"]
+serialth-sensor = "serialth:SerialTH"
+```
+
+The name on the left is not used, but it has to be there. A driver that isn't in the list can still be added, by choosing _Custom_ and typing its path, such as `serialth.SerialTH`.
 
 ### Custom Port IDs
 
@@ -317,7 +385,7 @@ This however doesn't help too much: the serial port will still be kept open whil
 ``` python
 class SerialTH(Peripheral):
     ...
-    def __init__(self, name, serial_port):
+    def __init__(self, *, serial_port, **kwargs):
         # Serial port will be opened on demand
         self._serial = None
         self._serial_port = serial_port
@@ -326,7 +394,7 @@ class SerialTH(Peripheral):
         self._last_query_time = 0
         self._last_values = (None, None)
 
-        super().__init__(name)
+        super().__init__(**kwargs)
     ...
     
     async def handle_enable(self):
@@ -553,7 +621,23 @@ class SerialTH(Peripheral):
 
     logger = logger
 
-    def __init__(self, name: str, serial_port: str, temperature_offset: float = 0, humidity_offset: float = 0) -> None:
+    DISPLAY_NAME = 'SerialTH Sensor'
+    DESCRIPTION = 'Reads the temperature and humidity through a serial port.'
+
+    PARAMS = {
+        'serial_port': {'display_name': 'Serial Port', 'min': 1, 'group': 'Connection', 'order': 10},
+        'temperature_offset': {'display_name': 'Temperature Offset', 'group': 'Offsets', 'order': 20},
+        'humidity_offset': {'display_name': 'Humidity Offset', 'group': 'Offsets', 'order': 30}
+    }
+
+    def __init__(
+        self,
+        *,
+        serial_port: str,
+        temperature_offset: float = 0,
+        humidity_offset: float = 0,
+        **kwargs
+    ) -> None:
         self._temperature_offset: float = temperature_offset
         self._humidity_offset: float = humidity_offset
 
@@ -565,12 +649,12 @@ class SerialTH(Peripheral):
         self._last_query_time: float = 0
         self._last_values: Tuple[Optional[float], Optional[int]] = (None, None)
 
-        super().__init__(name)
+        super().__init__(**kwargs)
 
     def get_serial_port(self) -> str:
         return self._serial_port
 
-    def make_port_args(self) -> List[Dict[str, Any]]:
+    async def make_port_args(self) -> List[Dict[str, Any]]:
         return [
             {'driver': Temperature, 'offset': self._temperature_offset},
             {'driver': Humidity, 'offset': self._humidity_offset}
@@ -677,9 +761,9 @@ class MyPolledPeripheralError(Exception):
 class MyPolledPeripheral(polled.PolledPeripheral):
     TIMEOUT = 5
     ...
-    def __init__(self, name):
+    def __init__(self, **kwargs):
         self._data = None
-        super().__init__(name)
+        super().__init__(**kwargs)
         
     def read(self):
         return self._data
