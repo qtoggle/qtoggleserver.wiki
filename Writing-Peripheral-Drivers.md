@@ -126,19 +126,12 @@ class SerialTH(Peripheral):
 
 Please note that a Port can be associated to *one* peripheral only!
 
-Now let's actually use our new driver. Add the peripheral driver in your `qtoggleserver.conf` file (assuming `serialth.py` is somewhere in qToggleServer's Python path):
+Now let's actually use our new driver. Make sure that `serialth.py` is somewhere in qToggleServer's Python path. Then open _Peripherals_ in the web app, choose _Add Peripheral_ and, as the driver, pick _Custom_ and type `serialth.SerialTH`. Name it `my_sensor` and set its parameters:
 
-##### `qtoggleserver.conf:`
-``` ini
-...
-peripherals = [
-    {
-        driver = "serialth.SerialTH"
-        name = "my_sensor"
-        serial_port = "/dev/ttyUSB0"
-    }
-]
-...
+``` json
+{
+    "serial_port": "/dev/ttyUSB0"
+}
 ```
 
 This will give you a read-only port with the id `my_sensor.temperature`.
@@ -247,22 +240,13 @@ class SerialTHPort(PeripheralPort):
 
 We could use `*args, **kwargs` expressions to gather and pass all arguments to super constructor; however, it is important to realize that the `peripheral` instance is given as argument to the `PeripheralPort` class.
 
-Now make the corresponding changes in the configuration. We'll only supply an offset for the temperature:
+Restart the server to load the new code. Then open the peripheral and change its parameters. We'll only supply an offset for the temperature:
 
-##### `qtoggleserver.conf:`
-``` ini
-...
-peripherals = [
-    ...
-    {
-        driver = "serialth.SerialTH"
-        name = "my_sensor"
-        temperature_offset = 2.5
-        serial_port = "/dev/ttyUSB0"
-    }
-    ...
-]
-...
+``` json
+{
+    "serial_port": "/dev/ttyUSB0",
+    "temperature_offset": 2.5
+}
 ```
 
 ### Parameters In The User Interface

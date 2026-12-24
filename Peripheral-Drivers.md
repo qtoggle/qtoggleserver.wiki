@@ -8,7 +8,6 @@
     * [Passwords](#passwords)
     * [Editing As JSON](#editing-as-json)
     * [Drivers That Are Not In The List](#drivers-that-are-not-in-the-list)
-    * [Peripherals In The Configuration File](#peripherals-in-the-configuration-file)
 * [Writing Peripheral Drivers](#writing-peripheral-drivers)
 
 ---
@@ -77,10 +76,6 @@ Saved passwords show as `"set"` in the JSON. Leave them like that to keep them.
 ### Drivers That Are Not In The List
 
 Pick _Custom_ to use a driver that is not in the list, such as one of your own. Type the full path of its class, such as `mypackage.MyPeripheral`. You may have to write its parameters as JSON.
-
-### Peripherals In The Configuration File
-
-Peripherals can also be defined in the [`peripherals`](qtoggleserver.conf#peripherals) section of the configuration file. Those can't be changed or removed in the web app.
 
 
 ## Writing Peripheral Drivers
