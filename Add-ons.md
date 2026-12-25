@@ -12,7 +12,7 @@
 
 ## About
 
-Add-ons are Python packages that can be installed along with qToggleServer to extend its functionality. Add-ons usually provide drivers for peripherals or bridges between qToggleServer and other services.
+Add-ons are Python packages that can be installed along with qToggleServer to extend its functionality. Add-ons usually provide drivers for peripherals, or event handlers that connect qToggleServer to other services.
 
 
 ## Official Add-ons
@@ -27,7 +27,7 @@ How you install an add-on depends on how you run qToggleServer:
  * **In a Docker container**, use `pip` inside the container. See [Install In Docker](Install-In-Docker#installing-add-ons).
  * **As a Python package**, use `pip`, as shown below.
 
-Restart qToggleServer after you install an add-on. Then follow the instructions of the add-on. Drivers for peripherals are used from the web app, as described in [Peripheral Drivers](Peripheral-Drivers#installing-and-using-peripheral-drivers).
+Restart qToggleServer after you install an add-on. Then follow the instructions of the add-on. Drivers for peripherals and event handlers are used from the web app, as described in [Peripheral Drivers](Peripheral-Drivers#installing-and-using-peripheral-drivers) and [Event Handlers](Event-Handlers#adding-an-event-handler).
 
 A few remarks about `pip`:
  * If you installed qToggleServer system-wide, as `root`, you'll have to run the following commands using `sudo`.

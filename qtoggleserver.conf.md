@@ -13,7 +13,6 @@
     * [`slaves`](#slaves)
     * [`webhooks`](#webhooks)
     * [`reverse`](#reverse)
-    * [`event_handlers`](#event_handlers)
     * [`ports`](#ports)
     * [`port_mappings`](#port_mappings)
 
@@ -622,14 +621,6 @@ Defaults to `false`.
 Sets the interval, in seconds, at which a reverse session is reopened in case of an error.
 
 Defaults to `5`.
-
-#### `event_handlers`
-
-This is a list of dictionaries containing event handlers to be added to the qToggleServer events system.
-
-Each dictionary contains at least one mandatory option named `driver`, representing the Python path to the event handler class. The rest of the options are passed as arguments to the class constructor.
-
-Defaults to `[]`.
 
 #### `ports`
 

@@ -5,6 +5,7 @@
 * [Installing And Using Peripheral Drivers](#installing-and-using-peripheral-drivers)
     * [Adding A Peripheral](#adding-a-peripheral)
     * [The Name](#the-name)
+    * [Duplicating](#duplicating)
     * [Passwords](#passwords)
     * [Editing As JSON](#editing-as-json)
     * [Drivers That Are Not In The List](#drivers-that-are-not-in-the-list)
@@ -63,15 +64,21 @@ If you change the name later, the ids of its ports change too. Their settings ar
 
 The _Display Name_ is only a label. You can change it at any time.
 
+### Duplicating
+
+_Duplicate Peripheral_, in the ⋮ menu of a peripheral, opens the form for adding with the same settings. Change what is different, then choose _Add_. Passwords are copied too. The settings of its ports are not.
+
+A name can be used only once, and so can the id of a port. If the copy clashes with something, an error tells you what to change.
+
 ### Passwords
 
 Once saved, a password is never shown again; the field only tells that there is one. It stays the same until you type a new one.
 
 ### Editing As JSON
 
-The _Form | JSON_ switch shows the whole peripheral as one JSON text. Both views follow each other. This is useful for copying a peripheral, or for trying an example from the documentation of an add-on: paste it into the JSON view, then go back to the form.
+The _Form | JSON_ switch shows the whole peripheral as one JSON text. Both views follow each other. This is useful for trying an example from the documentation of an add-on: paste it into the JSON view, then go back to the form.
 
-Saved passwords show as `"set"` in the JSON. Leave them like that to keep them. When you copy a peripheral, type the actual passwords instead.
+Saved passwords show as `"set"` in the JSON. Leave them like that to keep them. When you paste the JSON of another peripheral, type the actual passwords instead.
 
 ### Drivers That Are Not In The List
 

@@ -1,64 +1,62 @@
- 
- * [About](#about)
- * [Usage](#usage)
- * [Template Context](#template-context)
-
+* [About](#about)
+* [Usage](#usage)
+    * [One Template For All Messages](#one-template-for-all-messages)
+    * [Templates By Event Type](#templates-by-event-type)
+    * [Skipping The Startup](#skipping-the-startup)
+* [Template Context](#template-context)
 
 ---
 
 ## About
 
-Template notifications event handlers are based on [Jinja2](https://jinja.palletsprojects.com/) template rendering engine. They allow sending notification messages having titles and/or bodies built as templates rendered with Jinja2.
+Some [[event handlers]] send messages, such as notifications to your phone. The text of a message comes from a template, which is rendered by [Jinja2](https://jinja.palletsprojects.com/).
 
-Template notifications are used by [[add-ons]] to build notification messages. Please refer to the documentation of respective add-ons to actually make use of template notifications - **you cannot use template notifications directly**. This page offsers details on configuring the templates part of add-ons that make use of template notifications.
-
-You may also want to check out [[event handlers]] to see how to apply filters to your notifications.
+There are default templates for all types of events, so you only need your own if you want other messages. Which events lead to a message is up to the [filter](Event-Handlers#filters).
 
 
 ## Usage
 
-If you want to override the default template for all messages, specify the `template` parameter:
+The following fields are in the form of each event handler that uses templates.
 
-##### `qtoggleserver.conf:`
-``` ini
-...
-event_handlers = [
-    ...
-    {
-        ...
-        template = {
-            title = "An event on {{port.get_pretty_name()}}"
-            body = "Your message body for port {{port.get_pretty_name()}}"
-        }
-        ...
-    }
-    ...
-]
-...
+### One Template For All Messages
+
+_Template_ is the template of all messages. It's either a text, or a title and a body:
+
+``` json
+"template": {
+    "title": "An event on {{port.get_pretty_name()}}",
+    "body": "Something has happened to port {{port.get_pretty_name()}}."
+}
 ```
 
-If you want to override default templates for individual event types (e.g. for `value-change`), specify the `templates` parameter:
+A text alone becomes the title:
 
-##### `qtoggleserver.conf:`
-``` ini
-...
-event_handlers = [
-    ...
-    {
-        ...
-        templates = {
-            value-change = {
-                title = "Value change event"
-                body = "Port {{port.get_pretty_name()}} is now {{port.get_pretty_value(new_value)}} (was {{port.get_pretty_value(old_value)}})"
-            }
-            ...
-        }
-        ...
-    }
-    ...
-]
-...
+``` json
+"template": "{{port.get_pretty_name()}} is on"
 ```
+
+Some drivers, such as the one for MQTT, only take a text.
+
+### Templates By Event Type
+
+_Templates by Event Type_ has a template for each type of event that you choose. The other types keep their default ones. It's ignored if there is a template for all messages.
+
+``` json
+"templates": {
+    "value-change": {
+        "title": "{{port.get_pretty_name()}} is now {{port.get_pretty_value(new_value)}}",
+        "body": "It was {{port.get_pretty_value(old_value)}}."
+    },
+    "port-remove": "{{port.get_pretty_name()}} is gone",
+    "port-add": null
+}
+```
+
+With `null` (_None_ in the form), there's no message for that type of event.
+
+### Skipping The Startup
+
+When the server starts, many ports change at once. With _Skip Startup_, events are ignored until the server is ready, which is the default. With a number, they're ignored also until that many seconds have passed since the server started.
 
 
 ## Template Context

@@ -21,5 +21,6 @@
  * [[Environment Setup]]
  * [[Writing Port Drivers]]
  * [[Writing Peripheral Drivers]]
+ * [[Writing Event Handlers]]
  * [[Packaging Add-ons]]
  
