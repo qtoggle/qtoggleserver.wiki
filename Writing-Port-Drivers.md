@@ -110,7 +110,7 @@ class SimplePort(ports.Port):
             'description': 'Controls the port writable flag.',
             'type': 'boolean',
             'modifiable': True,
-            'group': 'Details',
+            'group': 'General',
             'order': 290
         }
     }
@@ -123,7 +123,7 @@ class SimplePort(ports.Port):
 
 While the `ADDITIONAL_ATTRDEFS` part might be quite straight-forward, the new `attr_is_writable` method surely needs some explanations. First off, all attribute getters and setters are expected to be `async`; they also need to start with `attr_`. Boolean getters are prefixed with `is_`, while numeric and string getters would have a `get_` prefix. The name of the attribute, in lowercase, comes in last (in this case, `writable`). The `attr_is_writable` method simply says that the standard `writable` attribute will have the same value as the user-defined `allow_writing` attribute.
 
-The optional `group` and `order` fields tell clients where to show the attribute. Here, `allow_writing` joins the standard Details group, after its standard attributes. See [Groups and Order](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#groups-and-order) for the standard groups and their order numbers. Clients decide where to show an attribute without a `group`.
+The optional `group` and `order` fields tell clients where to show the attribute. Here, `allow_writing` joins the standard General group, after its standard attributes. See [Groups and Order](https://github.com/qtoggle/docs/wiki/The-qToggle-API-1.4#groups-and-order) for the standard groups and their order numbers. Clients decide where to show an attribute without a `group`.
 
 
 ## Another Additional Attribute
